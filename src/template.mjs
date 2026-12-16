@@ -245,7 +245,7 @@ function formMessages(t, kind) {
     ? { title: f.waitDoneTitle, body: f.waitDoneBody }
     : { title: f.contactDoneTitle, body: f.contactDoneBody };
   return {
-    attrs: `data-msg-sending="${escAttr(f.sending)}" data-msg-required="${escAttr(f.errRequired)}" data-msg-email="${escAttr(f.errEmail)}" data-msg-consent="${escAttr(f.errConsent)}" data-msg-send="${escAttr(f.errSend)}" data-msg-setup="${escAttr(f.errSetup)}"`,
+    attrs: `data-msg-sending="${escAttr(f.sending)}" data-msg-required="${escAttr(f.errRequired)}" data-msg-email="${escAttr(f.errEmail)}" data-msg-consent="${escAttr(f.errConsent)}" data-msg-send="${escAttr(f.errSend)}" data-msg-setup="${escAttr(f.errSetup)}" data-msg-duplicate="${escAttr(kind === 'waitlist' ? f.errDuplicateWait : f.errDuplicateContact)}" data-msg-wait="${escAttr(f.errWait)}" data-msg-limit="${escAttr(f.errLimit)}"`,
     done: `
           <div class="form__done" data-form-done hidden tabindex="-1">
             ${icon('check', { cls: 'form__done-icon' })}

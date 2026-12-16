@@ -63,12 +63,58 @@
      INTERESTS and MESSAGE. "email_address_check" is Brevo's honeypot. */
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+  /* Abuse limits (per browser, per form). They stop casual repeat
+     submissions — e.g. someone hammering the button to send the Brevo
+     confirmation email again and again. They cannot stop a script that posts
+     to Brevo directly; that needs server-side protection. */
+  var LIMITS = {
+    minFillMs: 3000,              // faster than this after page load = bot
+    cooldownMs: 60 * 1000,        // between any two submissions of a form
+    perDay: 3,                    // submissions per form per 24 h
+    sameEmailMs: 24 * 60 * 60 * 1000, // same email to the same form
+  };
+  var DAY_MS = 24 * 60 * 60 * 1000;
+  var STORE_KEY = 'delta-form-log';
+  var pageLoadedAt = Date.now();
+
+  function readLog() {
+    try { return JSON.parse(window.localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function writeLog(log) {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(log)); } catch (e) { /* private mode */ }
+  }
+  // Recent submissions of one form: [{ t: timestamp, e: hashed email }]
+  function recent(kind) {
+    var now = Date.now();
+    return (readLog()[kind] || []).filter(function (x) { return now - x.t < DAY_MS; });
+  }
+  function remember(kind, emailKey) {
+    var log = readLog();
+    log[kind] = recent(kind).concat({ t: Date.now(), e: emailKey });
+    writeLog(log);
+  }
+  // Small non-reversible fingerprint so the raw email isn't kept in storage.
+  function emailKey(email) {
+    var h = 5381, s = email.trim().toLowerCase();
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36);
+  }
+  // null = OK to send, otherwise the message key to show.
+  function limitReason(kind, key) {
+    var now = Date.now(), list = recent(kind);
+    if (list.some(function (x) { return x.e === key && now - x.t < LIMITS.sameEmailMs; })) return 'duplicate';
+    if (list.length && now - list[list.length - 1].t < LIMITS.cooldownMs) return 'wait';
+    if (list.length >= LIMITS.perDay) return 'limit';
+    return null;
+  }
+
   function setupForm(form) {
     var status = form.querySelector('[data-form-status]');
     var submit = form.querySelector('[type="submit"]');
     var done = form.parentNode.querySelector('[data-form-done]');
     var msg = function (key) { return form.getAttribute('data-msg-' + key) || ''; };
     var submitLabel = submit ? submit.textContent : '';
+    var kind = form.getAttribute('data-brevo-form') || 'form';
 
     function say(text) { if (status) status.textContent = text; }
 
@@ -118,12 +164,19 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submit && submit.disabled) return; // already sending
       say('');
       if (!validate()) return;
 
-      // Bots fill the hidden honeypot — pretend it worked, send nothing.
+      // Bots fill the hidden honeypot or submit instantly — pretend it
+      // worked, send nothing.
       var hp = form.querySelector('[name="email_address_check"]');
-      if (hp && hp.value) { finish(); return; }
+      if ((hp && hp.value) || Date.now() - pageLoadedAt < LIMITS.minFillMs) { finish(); return; }
+
+      var emailField = form.querySelector('[name="EMAIL"]');
+      var key = emailKey(emailField ? emailField.value : '');
+      var blocked = limitReason(kind, key);
+      if (blocked) { say(msg(blocked)); return; }
 
       var action = (form.getAttribute('data-action') || '').trim();
       if (!action) { say(msg('setup')); return; }
@@ -145,6 +198,7 @@
         .then(function (json) {
           busy(false);
           if (json && json.success === false) { say(msg('send')); return; }
+          remember(kind, key);
           finish();
         })
         .catch(function () {
@@ -153,6 +207,7 @@
           // the browser is offline.
           busy(false);
           if (navigator.onLine === false) { say(msg('send')); return; }
+          remember(kind, key);
           finish();
         });
     });
