@@ -34,9 +34,9 @@ const notFound = `<!DOCTYPE html>
 <meta name="robots" content="noindex">
 <link rel="icon" href="${site.basePath}assets/img/favicon.svg" type="image/svg+xml">
 <style>
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#F5F1E8;color:#004225;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#F3EEE6;color:#2F3A2A;font-family:system-ui,sans-serif;text-align:center;padding:24px}
   h1{font-size:64px;margin:0}
-  a{color:#004225}
+  a{color:#2F3A2A}
 </style>
 </head>
 <body>
@@ -95,8 +95,8 @@ write(
       start_url: site.basePath,
       scope: site.basePath,
       display: 'standalone',
-      background_color: '#F5F1E8',
-      theme_color: '#004225',
+      background_color: '#F3EEE6',
+      theme_color: '#2F3A2A',
       lang: 'sl',
       icons: [
         { src: 'assets/img/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
@@ -112,8 +112,8 @@ write(
 write(
   'assets/img/favicon.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#004225"/>
-  <g transform="translate(12 14.4) scale(0.425) translate(-3 -9.59)" fill="none" stroke="#F5F1E8" stroke-width="12" stroke-linecap="round"><line x1="41" y1="15.59" x2="9" y2="71.01"/><line x1="59" y1="15.59" x2="91" y2="71.01"/><line x1="18" y1="86.6" x2="82" y2="86.6"/></g>
+  <rect width="64" height="64" rx="16" fill="#2F3A2A"/>
+  <g transform="translate(12 14.4) scale(0.425) translate(-3 -9.59)" fill="none" stroke="#F3EEE6" stroke-width="12" stroke-linecap="round"><line x1="41" y1="15.59" x2="9" y2="71.01"/><line x1="59" y1="15.59" x2="91" y2="71.01"/><line x1="18" y1="86.6" x2="82" y2="86.6"/></g>
 </svg>
 `
 );
@@ -123,11 +123,11 @@ write(
 write(
   'assets/img/og-image.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#004225"/>
-  <g transform="translate(52 52) scale(1.5)"><g transform="scale(0.6) translate(-3 -9.59)" fill="none" stroke="#F5F1E8" stroke-width="12" stroke-linecap="round"><line x1="41" y1="15.59" x2="9" y2="71.01"/><line x1="59" y1="15.59" x2="91" y2="71.01"/><line x1="18" y1="86.6" x2="82" y2="86.6"/></g></g>
-  <text x="160" y="120" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#F5F1E8">Delta Studio</text>
-  <text x="64" y="380" font-family="Georgia, serif" font-size="78" font-weight="700" fill="#F5F1E8">Tri stroke, ena sprememba.</text>
-  <text x="64" y="470" font-family="system-ui, sans-serif" font-size="36" fill="#E8B23A">Vadba za moč · Pilates · Fizioterapija</text>
+  <rect width="1200" height="630" fill="#2F3A2A"/>
+  <g transform="translate(52 52) scale(1.5)"><g transform="scale(0.6) translate(-3 -9.59)" fill="none" stroke="#F3EEE6" stroke-width="12" stroke-linecap="round"><line x1="41" y1="15.59" x2="9" y2="71.01"/><line x1="59" y1="15.59" x2="91" y2="71.01"/><line x1="18" y1="86.6" x2="82" y2="86.6"/></g></g>
+  <text x="160" y="120" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#F3EEE6">Delta Studio</text>
+  <text x="64" y="380" font-family="Georgia, serif" font-size="78" font-weight="700" fill="#F3EEE6">Tri stroke, ena sprememba.</text>
+  <text x="64" y="470" font-family="system-ui, sans-serif" font-size="36" fill="#F0D2BF">Vadba za moč · Pilates · Fizioterapija</text>
   <text x="64" y="540" font-family="system-ui, sans-serif" font-size="32" fill="rgba(245,241,232,0.8)">Bežigrad, Ljubljana · odpiramo marca 2027</text>
 </svg>
 `
@@ -138,7 +138,7 @@ write(
   'assets/img/poster.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#12352a"/><stop offset="1" stop-color="#0B2019"/>
+    <stop offset="0" stop-color="#3B4636"/><stop offset="1" stop-color="#2F3A2A"/>
   </linearGradient></defs>
   <rect width="1080" height="1920" fill="url(#g)"/>
 </svg>

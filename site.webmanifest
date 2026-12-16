@@ -5,8 +5,8 @@
   "start_url": "/frontend-website/",
   "scope": "/frontend-website/",
   "display": "standalone",
-  "background_color": "#F5F1E8",
-  "theme_color": "#004225",
+  "background_color": "#F3EEE6",
+  "theme_color": "#2F3A2A",
   "lang": "sl",
   "icons": [
     {
