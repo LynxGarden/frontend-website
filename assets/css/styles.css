@@ -1,6 +1,6 @@
 /* ==========================================================================
    Lynx Studio — styles
-   Palette: cream #F5F1E8 · ink #14281F · forest #004225 · forest-hover #0A6039
+   Palette: cream #F5F1E8 · ink #14281F · forest #004225 · forest-hover #0A6039 · gold #E8B23A (accent)
    ========================================================================== */
 :root {
   --cream: #F5F1E8;
@@ -8,6 +8,8 @@
   --forest: #004225;
   --forest-hover: #0A6039;
   --dark: #0B2019;
+  --gold: #E8B23A;        /* accent for key actions — always with dark ink text */
+  --gold-hover: #F0C25C;
   --line: rgba(0, 66, 37, 0.10);
   --muted: rgba(20, 40, 31, 0.72);
   --font-body: "Geist", system-ui, -apple-system, sans-serif;
@@ -58,8 +60,8 @@ img, svg, video { display: block; max-width: 100%; }
   font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer;
   border: 1px solid transparent; transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
 }
-.btn--primary { background: var(--forest); color: var(--cream); }
-.btn--primary:hover { background: var(--forest-hover); color: var(--cream); }
+.btn--primary { background: var(--gold); color: var(--ink); }
+.btn--primary:hover { background: var(--gold-hover); color: var(--ink); }
 .btn--ghost { background: rgba(255, 255, 255, 0.7); border-color: rgba(0, 66, 37, 0.2); color: var(--forest); }
 .btn--ghost:hover { background: #fff; color: var(--forest); }
 .btn--outline { border-color: rgba(0, 66, 37, 0.2); background: rgba(0, 66, 37, 0.04); color: var(--forest); }
@@ -105,6 +107,7 @@ img, svg, video { display: block; max-width: 100%; }
   border: 1px solid rgba(0, 66, 37, 0.18); background: rgba(255, 255, 255, 0.6);
   font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--forest);
 }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--gold); }
 .hero__title { max-width: 940px; font-size: clamp(44px, 8.2vw, 104px); color: var(--forest); text-wrap: balance; }
 .hero__body { max-width: 620px; font-size: clamp(16px, 2.1vw, 19px); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding-top: 6px; }
@@ -169,8 +172,21 @@ img, svg, video { display: block; max-width: 100%; }
   transition: all 600ms cubic-bezier(.22, 1, .36, 1);
 }
 .dot__icon { position: relative; width: 22px; height: 22px; opacity: 0.5; transition: all 600ms ease; }
-.dot.is-active::before { width: 92px; height: 92px; background: rgba(245, 241, 232, 0.10); border-color: rgba(245, 241, 232, 0.92); opacity: 1; box-shadow: 0 0 0 7px rgba(245, 241, 232, 0.06); }
+.dot.is-active::before { width: 92px; height: 92px; background: rgba(232, 178, 58, 0.12); border-color: var(--gold); opacity: 1; box-shadow: 0 0 0 7px rgba(245, 241, 232, 0.06); }
 .dot.is-active .dot__icon { width: 32px; height: 32px; opacity: 1; }
+.dot--locked { cursor: not-allowed; position: relative; }
+.dot--locked::before { opacity: 0.35; border-style: dashed; }
+.dot--locked .dot__icon { opacity: 0.25; }
+.dot__lock {
+  position: absolute; left: calc(50% + 14px); top: calc(50% - 30px);
+  width: 22px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--dark); border: 1px solid rgba(245, 241, 232, 0.4);
+}
+.dot__lock-icon { width: 11px; height: 11px; opacity: 0.8; }
+.dot--locked::after {
+  content: attr(data-soon); position: absolute; top: calc(50% + 38px); left: 0; right: 0; text-align: center;
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245, 241, 232, 0.45);
+}
 .journey__hint { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(245, 241, 232, 0.5); }
 
 /* ---- Generic sections --------------------------------------------------- */
@@ -223,7 +239,7 @@ img, svg, video { display: block; max-width: 100%; }
 .pricecard--featured .pricecard__amount { color: var(--cream); }
 .pricecard--featured .pricecard__per { color: rgba(245, 241, 232, 0.72); }
 .pricecard--featured .pricecard__features { color: rgba(245, 241, 232, 0.92); }
-.pricecard__badge { display: inline-block; padding: 5px 11px; border-radius: 999px; background: rgba(245, 241, 232, 0.16); color: var(--cream); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
+.pricecard__badge { display: inline-block; padding: 5px 11px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 14px; }
 
 /* ---- Testimonials ------------------------------------------------------- */
 .quote { margin: 0; display: flex; flex-direction: column; gap: 18px; padding: 28px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
@@ -248,6 +264,8 @@ img, svg, video { display: block; max-width: 100%; }
 
 /* ---- Contact ------------------------------------------------------------ */
 .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch; }
+.pricecard--featured .pricecard__cta, .contact__cta { background: var(--gold); color: var(--ink); }
+.pricecard--featured .pricecard__cta:hover, .contact__cta:hover { background: var(--gold-hover); color: var(--ink); }
 .contact__card { display: flex; flex-direction: column; gap: 26px; padding: 36px; border-radius: 26px; background: var(--forest); }
 .contact__card h2 { color: var(--cream); font-size: clamp(28px, 3.8vw, 44px); margin-top: 14px; }
 .contact__details { display: flex; flex-direction: column; gap: 18px; font-size: 15.5px; line-height: 1.6; color: rgba(245, 241, 232, 0.88); font-style: normal; }
