@@ -63,15 +63,35 @@ const JOURNEY_VIDEOS = [
   [null, null, null, null, null],
 ];
 
-// Stand-in photos (absolute URLs) for steps without a video. Free Unsplash
-// License photos — swap for the studio's own shots when they exist.
-//   Pilates: "Woman using pilates reformer in studio" by Gabriela (OzALplac19o)
-//   Physio:  "Person pressing man back" by Annie Spratt (Nt5eeIKH-1s)
+// Stand-in photos (absolute URLs) for steps without a video. All are free
+// Unsplash License photos (no attribution required) — swap for the studio's
+// own shots when they exist. Unsplash page IDs, for reference:
+//   Fitness: Pv97-3sdjdY, Il9YbhIBiOA, EP7jkMOnUcE, a1IhqqW8JQE
+//   Pilates: OzALplac19o, cZ0WYsBFHhs, Lmt68LRP71s, MlqAFS1JSV0, 5S40ixhBK-I
+//   Physio:  Nt5eeIKH-1s, QBzckSn4fpo, PBdLYkML-b0, IDM3n0LfNCY, Il9YbhIBiOA
 const unsplash = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1920&q=80`;
 const JOURNEY_IMAGES = [
-  [null, null, null, null, null],
-  [unsplash('photo-1792410803877-45cd67b1488c'), null, null, null, null],
-  [unsplash('photo-1540205895360-4ad4cffb3aa8'), null, null, null, null],
+  [
+    null,
+    unsplash('photo-1704223523449-ca3925f89dcc'), // dumbbell press
+    unsplash('photo-1741156229623-da94e6d7977d'), // dumbbell rack
+    unsplash('photo-1717500252747-7fb0d76be34f'), // mat class with instructor
+    unsplash('photo-1717500251997-80b234166d00'), // reformer studio
+  ],
+  [
+    unsplash('photo-1792410803877-45cd67b1488c'), // reformer, black & white
+    unsplash('photo-1747238415033-b74eec07eb59'), // reformer studio
+    unsplash('photo-1754257319747-df51c384c0fa'), // cadillac
+    unsplash('photo-1717500250576-5ffefc5cfb93'), // cadillac, core
+    unsplash('photo-1545463913-5083aa7359a6'),    // hands-on treatment
+  ],
+  [
+    unsplash('photo-1540205895360-4ad4cffb3aa8'), // hands-on back treatment
+    unsplash('photo-1768508236664-3f294aaf7d41'), // heel treatment
+    unsplash('photo-1772122028843-9139d23af4fb'), // shockwave on forearm
+    unsplash('photo-1758691461935-202e2ef6b69f'), // consultation
+    unsplash('photo-1741156229623-da94e6d7977d'), // back to the gym floor
+  ],
 ];
 
 // How many steps of each carousel have real content. Steps beyond this stay
