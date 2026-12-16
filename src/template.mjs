@@ -422,12 +422,14 @@ ${nav(t, p, langSwitch)}
 <main id="main">
 ${hero(t)}
 ${journeys(t, p)}
+<div class="snap-rest">
 ${loop(t)}
 ${team(t)}
 ${pricing(t)}
 ${testimonials(t)}
 ${faq(t)}
 ${contact(t)}
+</div>
 </main>
 ${footer(t)}
 <script src="${p}assets/js/app.js" defer></script>

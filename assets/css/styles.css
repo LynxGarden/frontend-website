@@ -19,7 +19,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-snap-type: y mandatory; }
+
+/* Vertical snapping: a fast scroll from the hero stops on the Fitness carousel,
+   and each full-screen carousel needs its own scroll gesture to leave
+   (scroll-snap-stop). Everything after the carousels sits in one tall snap area
+   (.snap-rest) so it scrolls freely; the footer snaps to the page end. */
+.hero, .snap-rest { scroll-snap-align: start; }
+.journey { scroll-snap-align: start; scroll-snap-stop: always; }
+.footer { scroll-snap-align: end; }
 
 body {
   margin: 0;
