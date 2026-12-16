@@ -1,4 +1,4 @@
-import { site, journeyMeta } from './content.mjs';
+import { site, journeyMeta, waitlistImage } from './content.mjs';
 import { icon } from './icons.mjs';
 
 // --- small helpers ---------------------------------------------------------
@@ -8,10 +8,13 @@ const escAttr = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const pad2 = (n) => (n < 10 ? '0' + n : String(n));
 
-const fullBase = site.baseUrl + site.basePath; // e.g. https://host/frontend-app/
+const fullBase = site.baseUrl + site.basePath; // e.g. https://host/frontend-website/
 const urlFor = (lang) => (lang === 'en' ? fullBase : fullBase + lang + '/');
+const fullAddress = `${site.street}, ${site.postalCode} ${site.city}`;
 
 // --- structured data (JSON-LD) --------------------------------------------
+// Only facts we actually have: name, address, geo, opening year. Phone, email,
+// hours, prices and social profiles are added once they exist.
 function jsonLd(t) {
   const business = {
     '@context': 'https://schema.org',
@@ -20,13 +23,9 @@ function jsonLd(t) {
     name: site.brand,
     description: t.seoDescription,
     url: urlFor(t.lang),
-    telephone: site.phone,
-    email: site.email,
-    priceRange: site.priceRange,
-    currenciesAccepted: site.currency,
     image: fullBase + 'assets/img/og-image.svg',
     logo: fullBase + 'assets/img/favicon.svg',
-    foundingDate: site.foundingYear,
+    foundingDate: site.openingYear,
     address: {
       '@type': 'PostalAddress',
       streetAddress: site.street,
@@ -36,30 +35,13 @@ function jsonLd(t) {
       addressCountry: site.country,
     },
     geo: { '@type': 'GeoCoordinates', latitude: site.latitude, longitude: site.longitude },
-    openingHoursSpecification: site.openingHours.map((h) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: h.days,
-      opens: h.opens,
-      closes: h.closes,
-    })),
-    sameAs: site.social,
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${site.latitude},${site.longitude}`,
     areaServed: { '@type': 'City', name: site.city },
     knowsLanguage: ['sl', 'en'],
-    makesOffer: t.plans.map((p) => ({
-      '@type': 'Offer',
-      name: p.name,
-      price: String(p.price),
-      priceCurrency: site.currency,
-      description: p.desc,
-      category: 'Membership',
-    })),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: t.priceTitle,
-      itemListElement: t.journeys.map((j) => ({
-        '@type': 'OfferCatalog',
-        name: j.label,
-      })),
+      name: t.loopTitle,
+      itemListElement: t.loop.map((l) => ({ '@type': 'OfferCatalog', name: l.title })),
     },
   };
 
@@ -87,16 +69,8 @@ function jsonLd(t) {
     })),
   };
 
-  const breadcrumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: t.navHome, item: urlFor(t.lang) },
-    ],
-  };
-
-  return [business, webpage, faq, breadcrumb]
-    .map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`)
+  return [business, webpage, faq]
+    .map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
 }
 
@@ -104,25 +78,24 @@ function jsonLd(t) {
 function nav(t, p, langSwitch) {
   const link = (href, label) => `<a href="${href}">${esc(label)}</a>`;
   return `
-  <nav class="nav" aria-label="${escAttr(t.brand)}">
-    <a class="nav__brand" href="#top" aria-label="${escAttr(t.brand)}">
+  <nav class="nav" aria-label="${escAttr(site.brand)}">
+    <a class="nav__brand" href="#top" aria-label="${escAttr(site.brand)}">
       <span class="nav__mark" aria-hidden="true"></span>
-      <span class="nav__wordmark">Lynx</span>
+      <span class="nav__wordmark">Delta</span>
     </a>
     <div class="nav__links">
-      ${link('#top', t.navHome)}
       ${link('#fitness', t.navFitness)}
       ${link('#pilates', t.navPilates)}
       ${link('#physio', t.navPhysio)}
-      ${link('#pricing', t.navPricing)}
+      ${link('#start', t.navStart)}
       ${link('#contacts', t.navContacts)}
     </div>
     <div class="nav__actions">
       <div class="langtoggle" role="group" aria-label="Language">
-        <a class="langtoggle__btn ${t.lang === 'en' ? 'is-active' : ''}" href="${langSwitch.en}" hreflang="en"${t.lang === 'en' ? ' aria-current="true"' : ''}>EN</a>
         <a class="langtoggle__btn ${t.lang === 'sl' ? 'is-active' : ''}" href="${langSwitch.sl}" hreflang="sl"${t.lang === 'sl' ? ' aria-current="true"' : ''}>SL</a>
+        <a class="langtoggle__btn ${t.lang === 'en' ? 'is-active' : ''}" href="${langSwitch.en}" hreflang="en"${t.lang === 'en' ? ' aria-current="true"' : ''}>EN</a>
       </div>
-      <a class="btn btn--primary nav__book" href="#contacts">${esc(t.book)}</a>
+      <a class="btn btn--primary nav__book" href="#waitlist">${esc(t.waitlistCta)}</a>
     </div>
   </nav>`;
 }
@@ -134,7 +107,8 @@ function hero(t) {
     <h1 class="hero__title">${esc(t.heroTitle)}</h1>
     <p class="hero__body">${esc(t.heroBody)}</p>
     <div class="hero__cta">
-      <a class="btn btn--primary" href="#fitness">${esc(t.heroCta)}</a>
+      <a class="btn btn--primary" href="#waitlist">${esc(t.waitlistCta)}</a>
+      <a class="btn btn--ghost" href="#fitness">${esc(t.navFitness)}</a>
       <a class="btn btn--ghost" href="#pilates">${esc(t.navPilates)}</a>
       <a class="btn btn--ghost" href="#physio">${esc(t.navPhysio)}</a>
     </div>
@@ -204,8 +178,9 @@ function journeys(t, p) {
 }
 
 function loop(t) {
-  const card = (title, body) =>
-    `<div class="card"><h3>${esc(title)}</h3><p>${esc(body)}</p></div>`;
+  const cards = t.loop
+    .map((l, i) => `<div class="card"><span class="card__num">${pad2(i + 1)}</span><h3>${esc(l.title)}</h3><p>${esc(l.body)}</p></div>`)
+    .join('');
   return `
   <section class="section loop" aria-labelledby="loop-title">
     <div class="section__inner">
@@ -213,91 +188,114 @@ function loop(t) {
         <span class="kicker">${esc(t.loopKicker)}</span>
         <h2 id="loop-title">${esc(t.loopTitle)}</h2>
       </div>
-      <div class="grid grid--3">
-        ${card(t.navFitness, t.loopFitness)}
-        ${card(t.navPilates, t.loopPilates)}
-        ${card(t.navPhysio, t.loopPhysio)}
-      </div>
-    </div>
-  </section>`;
-}
-
-function team(t) {
-  const cards = t.team
-    .map(
-      (m, i) => `
-      <article class="teamcard">
-        <div class="teamcard__photo slot" role="img" aria-label="${escAttr(t.slotCoach[i])}"><span>${esc(t.slotCoach[i])}</span></div>
-        <div class="teamcard__body">
-          <h3>${esc(m.name)}</h3>
-          <p>${esc(m.role)}</p>
-        </div>
-      </article>`
-    )
-    .join('');
-  return `
-  <section class="section" id="team" aria-labelledby="team-title">
-    <div class="section__inner">
-      <div class="section__head">
-        <span class="kicker">${esc(t.teamKicker)}</span>
-        <h2 id="team-title">${esc(t.teamTitle)}</h2>
-      </div>
-      <div class="grid grid--4">${cards}</div>
-    </div>
-  </section>`;
-}
-
-function pricing(t) {
-  const cards = t.plans
-    .map((p) => {
-      const feats = p.features.map((f) => `<li>${esc(f)}</li>`).join('');
-      const badge = p.badge ? `<span class="pricecard__badge">${esc(p.badge)}</span>` : '';
-      return `
-      <article class="pricecard${p.featured ? ' pricecard--featured' : ''}">
-        <div class="pricecard__head">
-          ${badge}
-          <h3>${esc(p.name)}</h3>
-          <p class="pricecard__desc">${esc(p.desc)}</p>
-        </div>
-        <p class="pricecard__price"><span class="pricecard__amount">€${p.price}</span><span class="pricecard__per">${esc(t.perMonth)}</span></p>
-        <ul class="pricecard__features">${feats}</ul>
-        <a class="btn ${p.featured ? 'btn--invert' : 'btn--outline'} pricecard__cta" href="#contacts">${esc(p.cta)}</a>
-      </article>`;
-    })
-    .join('');
-  return `
-  <section class="section" id="pricing" aria-labelledby="pricing-title">
-    <div class="section__inner">
-      <div class="section__head">
-        <span class="kicker">${esc(t.priceKicker)}</span>
-        <h2 id="pricing-title">${esc(t.priceTitle)}</h2>
-      </div>
-      <div class="grid grid--3 grid--stretch">${cards}</div>
-    </div>
-  </section>`;
-}
-
-function testimonials(t) {
-  const cards = t.testimonials
-    .map(
-      (q) => `
-      <figure class="quote">
-        <blockquote>${esc(q.quote)}</blockquote>
-        <figcaption>
-          <span class="quote__avatar slot slot--circle" role="img" aria-label="${escAttr(t.slotPhoto)}"></span>
-          <span class="quote__who"><span class="quote__name">${esc(q.name)}</span><span class="quote__meta">${esc(q.meta)}</span></span>
-        </figcaption>
-      </figure>`
-    )
-    .join('');
-  return `
-  <section class="section" aria-labelledby="test-title">
-    <div class="section__inner">
-      <div class="section__head">
-        <span class="kicker">${esc(t.testKicker)}</span>
-        <h2 id="test-title">${esc(t.testTitle)}</h2>
-      </div>
       <div class="grid grid--3">${cards}</div>
+    </div>
+  </section>`;
+}
+
+function start(t) {
+  const steps = t.start
+    .map(
+      (s, i) => `
+        <li class="path__step">
+          <span class="path__num">${i + 1}</span>
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.body)}</p>
+        </li>`
+    )
+    .join('');
+  return `
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="section__inner">
+      <div class="section__head">
+        <span class="kicker">${esc(t.startKicker)}</span>
+        <h2 id="start-title">${esc(t.startTitle)}</h2>
+        <p class="section__lead">${esc(t.startBody)}</p>
+      </div>
+      <ol class="path">${steps}
+      </ol>
+    </div>
+  </section>`;
+}
+
+function membership(t) {
+  const perks = t.memberPerks
+    .map((m) => `<li>${icon('check', { cls: 'member__check' })}<span>${esc(m)}</span></li>`)
+    .join('');
+  return `
+  <section class="section section--tight" id="membership" aria-labelledby="member-title">
+    <div class="section__inner">
+      <div class="member">
+        <div class="member__intro">
+          <span class="kicker kicker--light">${esc(t.memberKicker)}</span>
+          <h2 id="member-title">${esc(t.memberTitle)}</h2>
+          <p>${esc(t.memberBody)}</p>
+          <a class="btn btn--primary" href="#waitlist">${esc(t.waitlistCta)}</a>
+        </div>
+        <ul class="member__perks">${perks}</ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+// Shared form chrome. Each form posts to a Brevo hosted form (see app.js).
+function formMessages(t, kind) {
+  const f = t.form;
+  const done = kind === 'waitlist'
+    ? { title: f.waitDoneTitle, body: f.waitDoneBody }
+    : { title: f.contactDoneTitle, body: f.contactDoneBody };
+  return {
+    attrs: `data-msg-sending="${escAttr(f.sending)}" data-msg-required="${escAttr(f.errRequired)}" data-msg-email="${escAttr(f.errEmail)}" data-msg-consent="${escAttr(f.errConsent)}" data-msg-send="${escAttr(f.errSend)}" data-msg-setup="${escAttr(f.errSetup)}"`,
+    done: `
+          <div class="form__done" data-form-done hidden tabindex="-1">
+            ${icon('check', { cls: 'form__done-icon' })}
+            <h3>${esc(done.title)}</h3>
+            <p>${esc(done.body)}</p>
+          </div>`,
+  };
+}
+
+function waitlist(t) {
+  const f = t.form;
+  const m = formMessages(t, 'waitlist');
+  const interests = f.interestOptions
+    .map(
+      (o) => `
+              <label class="chip"><input type="checkbox" name="interest" value="${escAttr(o.value)}"><span>${esc(o.label)}</span></label>`
+    )
+    .join('');
+  return `
+  <section class="section" id="waitlist" aria-labelledby="wait-title">
+    <div class="section__inner waitlist">
+      <div class="waitlist__media">
+        <img src="${escAttr(waitlistImage)}" alt="${escAttr(t.waitImageAlt)}" loading="lazy" decoding="async">
+      </div>
+      <div class="waitlist__panel">
+        <span class="kicker">${esc(t.waitKicker)}</span>
+        <h2 id="wait-title">${esc(t.waitTitle)}</h2>
+        <p class="section__lead">${esc(t.waitBody)}</p>
+        <form class="form" data-brevo-form="waitlist" data-action="${escAttr(site.brevo.waitlistFormUrl)}" data-locale="${t.lang}" novalidate ${m.attrs}>
+          <div class="form__row">
+            <div class="field">
+              <label for="wl-name">${esc(f.name)}</label>
+              <input id="wl-name" name="FIRSTNAME" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="wl-email">${esc(f.email)}</label>
+              <input id="wl-email" name="EMAIL" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+          </div>
+          <fieldset class="field field--group">
+            <legend>${esc(f.interests)}</legend>
+            <div class="chips">${interests}
+            </div>
+          </fieldset>
+          <label class="consent"><input type="checkbox" name="OPT_IN" value="1" required><span>${esc(f.waitConsent)}</span></label>
+          <input class="form__hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+          <button class="btn btn--primary form__submit" type="submit">${esc(f.waitSubmit)}</button>
+        </form>${m.done}
+      </div>
     </div>
   </section>`;
 }
@@ -325,34 +323,50 @@ function faq(t) {
 }
 
 function contact(t) {
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    site.street + ', ' + site.postalCode + ' ' + site.city + ', ' + site.countryName
-  )}`;
+  const f = t.form;
+  const m = formMessages(t, 'contact');
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.brand + ', ' + fullAddress)}`;
+  const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&z=16&hl=${t.lang}&output=embed`;
   return `
   <section class="section" id="contacts" aria-labelledby="contact-title">
     <div class="section__inner contact">
       <div class="contact__card">
         <div class="section__head">
-          <span class="kicker kicker--light">${esc(t.navContacts)}</span>
+          <span class="kicker kicker--light">${esc(t.contactKicker)}</span>
           <h2 id="contact-title">${esc(t.contactTitle)}</h2>
         </div>
         <address class="contact__details">
-          <div>
-            <p class="contact__label">${esc(t.studioLabel)}</p>
-            <p>${esc(site.street)}<br>${esc(site.postalCode)} ${esc(site.city)}</p>
-          </div>
-          <div>
-            <p class="contact__label">${esc(t.hours)}</p>
-            <p>${esc(t.hours1)}<br>${esc(t.hours2)}</p>
-          </div>
-          <div>
-            <p class="contact__label">${esc(t.reach)}</p>
-            <p><a href="mailto:${escAttr(site.email)}">${esc(site.email)}</a><br><a href="tel:${escAttr(site.phoneHref)}">${esc(site.phone)}</a></p>
-          </div>
+          <p class="contact__label">${esc(t.addressLabel)}</p>
+          <p>${esc(site.street)}<br>${esc(site.postalCode)} ${esc(site.city)} (${esc(site.district)})</p>
+          <a class="contact__directions" href="${escAttr(mapsHref)}" target="_blank" rel="noopener">${esc(t.directions)} ${icon('arrow', { cls: 'contact__arrow' })}</a>
         </address>
-        <a class="btn btn--invert contact__cta" href="mailto:${escAttr(site.email)}">${esc(t.book)}</a>
+        <div class="contact__write">
+          <p class="contact__label">${esc(t.writeLabel)}</p>
+          <form class="form form--dark" data-brevo-form="contact" data-action="${escAttr(site.brevo.contactFormUrl)}" data-locale="${t.lang}" novalidate ${m.attrs}>
+            <div class="form__row">
+              <div class="field">
+                <label for="ct-name">${esc(f.name)}</label>
+                <input id="ct-name" name="FIRSTNAME" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label for="ct-email">${esc(f.email)}</label>
+                <input id="ct-email" name="EMAIL" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ct-message">${esc(f.message)}</label>
+              <textarea id="ct-message" name="MESSAGE" rows="4" maxlength="2000" required></textarea>
+            </div>
+            <label class="consent"><input type="checkbox" name="CONSENT" value="1" required><span>${esc(f.contactConsent)}</span></label>
+            <input class="form__hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+            <button class="btn btn--primary form__submit" type="submit">${esc(f.contactSubmit)}</button>
+          </form>${m.done}
+        </div>
       </div>
-      <a class="contact__map slot" href="${escAttr(mapsHref)}" target="_blank" rel="noopener" role="img" aria-label="${escAttr(t.slotMap)}"><span>${esc(t.slotMap)}</span></a>
+      <div class="contact__map">
+        <iframe src="${escAttr(mapEmbed)}" title="${escAttr(t.mapTitle)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
     </div>
   </section>`;
 }
@@ -361,9 +375,14 @@ function footer(t) {
   return `
   <footer class="footer">
     <div class="footer__inner">
-      <span class="footer__brand"><span class="nav__mark nav__mark--sm" aria-hidden="true"></span><span>${esc(site.brand)}</span></span>
-      <span>${esc(t.footerLine)}</span>
-      <span>© ${site.foundingYear} ${esc(site.brand)}, ${esc(site.city)}</span>
+      <span class="footer__brand"><span class="nav__mark nav__mark--sm" aria-hidden="true"></span><span>${esc(site.brand)}</span><span class="footer__tag">${esc(site.tagline[t.lang])}</span></span>
+      <nav class="footer__links" aria-label="${escAttr(site.brand)}">
+        <a href="#fitness">${esc(t.navFitness)}</a>
+        <a href="#pilates">${esc(t.navPilates)}</a>
+        <a href="#physio">${esc(t.navPhysio)}</a>
+        <a href="#contacts">${esc(t.navContacts)}</a>
+      </nav>
+      <span>© ${site.copyrightYear} ${esc(site.brand)}, ${esc(site.city)}</span>
     </div>
   </footer>`;
 }
@@ -384,12 +403,13 @@ export function page(t, p) {
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${urlFor('en')}">
 <link rel="alternate" hreflang="sl" href="${urlFor('sl')}">
-<link rel="alternate" hreflang="x-default" href="${urlFor('en')}">
+<link rel="alternate" hreflang="x-default" href="${urlFor('sl')}">
 <meta name="theme-color" content="#004225">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="${escAttr(site.brand)}">
 <meta name="geo.region" content="SI">
 <meta name="geo.placename" content="${escAttr(site.city)}">
+<meta name="geo.position" content="${site.latitude};${site.longitude}">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${escAttr(site.brand)}">
@@ -424,9 +444,9 @@ ${hero(t)}
 ${journeys(t, p)}
 <div class="snap-rest">
 ${loop(t)}
-${team(t)}
-${pricing(t)}
-${testimonials(t)}
+${start(t)}
+${membership(t)}
+${waitlist(t)}
 ${faq(t)}
 ${contact(t)}
 </div>
