@@ -154,17 +154,17 @@ function journeys(t, p) {
         .map((s, si) => {
           const video = journeyMeta.videos[ji][si];
           const image = journeyMeta.images?.[ji]?.[si];
-          const media = si >= ready
-            ? `<div class="slide__ph slide__ph--soon" role="img" aria-label="${escAttr(t.comingSoon)}"><span class="slide__soon">${esc(t.comingSoon)}</span></div>`
-            : video
+          const soon = si >= ready;
+          const media = video
             ? `<video class="slide__media" src="${p}assets/${video}" poster="${p}assets/img/poster.svg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
             : image
-              ? `<img class="slide__media" src="${escAttr(image)}" alt="" loading="lazy" decoding="async">`
+              ? `<img class="slide__media${soon ? ' slide__media--soon' : ''}" src="${escAttr(image)}" alt="" loading="lazy" decoding="async">`
               : `<div class="slide__ph" role="img" aria-label="${escAttr(s.hint)}"><span class="slide__ph-label">${esc(s.hint)}</span></div>`;
           return `
           <article class="slide" data-index="${si}" aria-roledescription="slide" aria-label="${escAttr(t.stepWord + ' ' + (si + 1) + ' ' + t.of + ' ' + total + ': ' + s.title)}">
             ${media}
-            <div class="slide__scrim" aria-hidden="true"></div>
+            <div class="slide__scrim" aria-hidden="true"></div>${soon ? `
+            <div class="slide__soonwrap"><span class="slide__soon">${esc(t.comingSoon)}</span></div>` : ''}
             <div class="slide__caption">
               <span class="slide__kicker">${esc(t.stepWord)} ${pad2(si + 1)}</span>
               <h3 class="slide__title">${esc(s.title)}</h3>
