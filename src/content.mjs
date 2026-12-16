@@ -175,6 +175,10 @@ export const en = {
     errConsent: 'Please tick the consent box.',
     errSend: 'Something went wrong. Please try again in a moment.',
     errSetup: 'This form isn’t connected yet. Please try again soon.',
+    errDuplicateWait: 'This email is already signed up. Check your inbox for the confirmation email (and the spam folder too).',
+    errDuplicateContact: 'We’ve already received a message from this email today. We’ll get back to you soon.',
+    errWait: 'Please wait a minute before sending again.',
+    errLimit: 'You’ve reached today’s limit for this form. Please try again tomorrow.',
   },
 
   faqKicker: 'Questions', faqTitle: 'Before you come in.',
@@ -305,6 +309,10 @@ export const sl = {
     errConsent: 'Označite polje s soglasjem.',
     errSend: 'Nekaj je šlo narobe. Poskusite znova čez trenutek.',
     errSetup: 'Obrazec še ni povezan. Poskusite znova kmalu.',
+    errDuplicateWait: 'Ta e-naslov je že prijavljen. Potrditveno e-sporočilo poiščite v nabiralniku (tudi med neželeno pošto).',
+    errDuplicateContact: 'S tega e-naslova smo danes že prejeli sporočilo. Odgovorili vam bomo kmalu.',
+    errWait: 'Pred ponovnim pošiljanjem počakajte minuto.',
+    errLimit: 'Za danes ste dosegli omejitev pošiljanja. Poskusite znova jutri.',
   },
 
   faqKicker: 'Vprašanja', faqTitle: 'Preden pridete.',
