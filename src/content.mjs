@@ -74,12 +74,13 @@ const JOURNEY_IMAGES = [
   [unsplash('photo-1540205895360-4ad4cffb3aa8'), null, null, null, null],
 ];
 
-// How many steps of each carousel are open. Steps beyond this are shown as
-// locked ("Coming soon") in the selector and are not rendered as slides.
+// How many steps of each carousel have real content. Steps beyond this stay
+// clickable but show a default "Coming soon" image and a "Soon" tag in the
+// selector.
 const JOURNEY_UNLOCKED = [1, 1, 1];
 
 export const journeyMeta = {
-  icons: JOURNEY_ICONS, videos: JOURNEY_VIDEOS, images: JOURNEY_IMAGES, unlocked: JOURNEY_UNLOCKED,
+  icons: JOURNEY_ICONS, videos: JOURNEY_VIDEOS, images: JOURNEY_IMAGES, ready: JOURNEY_UNLOCKED,
 };
 
 // ---------------------------------------------------------------------------
@@ -108,7 +109,6 @@ export const en = {
   stepHint: 'Swipe sideways or tap a step',
   comingSoon: 'Coming soon!',
   comingSoonShort: 'Soon',
-  comingSoonHint: 'More steps coming soon!',
   stepWord: 'Step',
   of: 'of',
 
@@ -242,7 +242,6 @@ export const sl = {
   stepHint: 'Podrsaj vstran ali izberi korak',
   comingSoon: 'Kmalu!',
   comingSoonShort: 'Kmalu',
-  comingSoonHint: 'Več korakov prihaja kmalu!',
   stepWord: 'Korak',
   of: 'od',
 

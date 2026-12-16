@@ -149,14 +149,14 @@ function journeys(t, p) {
   return t.journeys
     .map((j, ji) => {
       const total = j.steps.length;
-      const unlocked = Math.min(total, journeyMeta.unlocked?.[ji] ?? total);
-      const locked = unlocked < total;
+      const ready = journeyMeta.ready?.[ji] ?? total;
       const slides = j.steps
-        .slice(0, unlocked)
         .map((s, si) => {
           const video = journeyMeta.videos[ji][si];
           const image = journeyMeta.images?.[ji]?.[si];
-          const media = video
+          const media = si >= ready
+            ? `<div class="slide__ph slide__ph--soon" role="img" aria-label="${escAttr(t.comingSoon)}"><span class="slide__soon">${esc(t.comingSoon)}</span></div>`
+            : video
             ? `<video class="slide__media" src="${p}assets/${video}" poster="${p}assets/img/poster.svg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
             : image
               ? `<img class="slide__media" src="${escAttr(image)}" alt="" loading="lazy" decoding="async">`
@@ -177,10 +177,8 @@ function journeys(t, p) {
       const dots = j.steps
         .map((s, si) => {
           const name = journeyMeta.icons[ji][si];
-          if (si >= unlocked) {
-            return `<button class="dot dot--locked" type="button" disabled data-soon="${escAttr(t.comingSoonShort)}" title="${escAttr(t.comingSoon)}" aria-label="${escAttr(s.title + ' — ' + t.comingSoon)}">${icon(name, { cls: 'dot__icon' })}<span class="dot__lock">${icon('lock', { cls: 'dot__lock-icon' })}</span></button>`;
-          }
-          return `<button class="dot${si === 0 ? ' is-active' : ''}" type="button" data-goto="${si}" aria-label="${escAttr(s.title)}">${icon(name, { cls: 'dot__icon' })}</button>`;
+          const soon = si >= ready;
+          return `<button class="dot${si === 0 ? ' is-active' : ''}${soon ? ' dot--soon' : ''}" type="button" data-goto="${si}"${soon ? ` data-soon="${escAttr(t.comingSoonShort)}"` : ''} aria-label="${escAttr(s.title + (soon ? ' — ' + t.comingSoon : ''))}">${icon(name, { cls: 'dot__icon' })}</button>`;
         })
         .join('');
 
@@ -199,7 +197,7 @@ function journeys(t, p) {
           ${dots}
         </div>
       </div>
-      <p class="journey__hint">${esc(locked && unlocked === 1 ? t.comingSoonHint : t.stepHint)}</p>
+      <p class="journey__hint">${esc(t.stepHint)}</p>
     </section>`;
     })
     .join('');
