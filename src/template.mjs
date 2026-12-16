@@ -404,7 +404,7 @@ export function page(t, p) {
 <link rel="alternate" hreflang="en" href="${urlFor('en')}">
 <link rel="alternate" hreflang="sl" href="${urlFor('sl')}">
 <link rel="alternate" hreflang="x-default" href="${urlFor('sl')}">
-<meta name="theme-color" content="#004225">
+<meta name="theme-color" content="#2F3A2A">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="${escAttr(site.brand)}">
 <meta name="geo.region" content="SI">
