@@ -149,12 +149,18 @@ function journeys(t, p) {
   return t.journeys
     .map((j, ji) => {
       const total = j.steps.length;
+      const unlocked = Math.min(total, journeyMeta.unlocked?.[ji] ?? total);
+      const locked = unlocked < total;
       const slides = j.steps
+        .slice(0, unlocked)
         .map((s, si) => {
           const video = journeyMeta.videos[ji][si];
+          const image = journeyMeta.images?.[ji]?.[si];
           const media = video
             ? `<video class="slide__media" src="${p}assets/${video}" poster="${p}assets/img/poster.svg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`
-            : `<div class="slide__ph" role="img" aria-label="${escAttr(s.hint)}"><span class="slide__ph-label">${esc(s.hint)}</span></div>`;
+            : image
+              ? `<img class="slide__media" src="${escAttr(image)}" alt="" loading="lazy" decoding="async">`
+              : `<div class="slide__ph" role="img" aria-label="${escAttr(s.hint)}"><span class="slide__ph-label">${esc(s.hint)}</span></div>`;
           return `
           <article class="slide" data-index="${si}" aria-roledescription="slide" aria-label="${escAttr(t.stepWord + ' ' + (si + 1) + ' ' + t.of + ' ' + total + ': ' + s.title)}">
             ${media}
@@ -171,6 +177,9 @@ function journeys(t, p) {
       const dots = j.steps
         .map((s, si) => {
           const name = journeyMeta.icons[ji][si];
+          if (si >= unlocked) {
+            return `<button class="dot dot--locked" type="button" disabled data-soon="${escAttr(t.comingSoonShort)}" title="${escAttr(t.comingSoon)}" aria-label="${escAttr(s.title + ' — ' + t.comingSoon)}">${icon(name, { cls: 'dot__icon' })}<span class="dot__lock">${icon('lock', { cls: 'dot__lock-icon' })}</span></button>`;
+          }
           return `<button class="dot${si === 0 ? ' is-active' : ''}" type="button" data-goto="${si}" aria-label="${escAttr(s.title)}">${icon(name, { cls: 'dot__icon' })}</button>`;
         })
         .join('');
@@ -190,7 +199,7 @@ function journeys(t, p) {
           ${dots}
         </div>
       </div>
-      <p class="journey__hint">${esc(t.stepHint)}</p>
+      <p class="journey__hint">${esc(locked && unlocked === 1 ? t.comingSoonHint : t.stepHint)}</p>
     </section>`;
     })
     .join('');

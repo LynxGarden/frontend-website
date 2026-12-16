@@ -56,15 +56,31 @@ const JOURNEY_ICONS = [
 ];
 
 // Which carousel step uses a real video (path relative to the site root asset
-// prefix). null = fillable image placeholder. Only fitness/step-1 ships with a
-// real clip today; see docs/todo.md to add the rest.
+// prefix). null = no video for that step.
 const JOURNEY_VIDEOS = [
   ['media/delta-pullup.mp4', null, null, null, null],
   [null, null, null, null, null],
   [null, null, null, null, null],
 ];
 
-export const journeyMeta = { icons: JOURNEY_ICONS, videos: JOURNEY_VIDEOS };
+// Stand-in photos (absolute URLs) for steps without a video. Free Unsplash
+// License photos — swap for the studio's own shots when they exist.
+//   Pilates: "Woman using pilates reformer in studio" by Gabriela (OzALplac19o)
+//   Physio:  "Person pressing man back" by Annie Spratt (Nt5eeIKH-1s)
+const unsplash = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1920&q=80`;
+const JOURNEY_IMAGES = [
+  [null, null, null, null, null],
+  [unsplash('photo-1792410803877-45cd67b1488c'), null, null, null, null],
+  [unsplash('photo-1540205895360-4ad4cffb3aa8'), null, null, null, null],
+];
+
+// How many steps of each carousel are open. Steps beyond this are shown as
+// locked ("Coming soon") in the selector and are not rendered as slides.
+const JOURNEY_UNLOCKED = [1, 1, 1];
+
+export const journeyMeta = {
+  icons: JOURNEY_ICONS, videos: JOURNEY_VIDEOS, images: JOURNEY_IMAGES, unlocked: JOURNEY_UNLOCKED,
+};
 
 // ---------------------------------------------------------------------------
 // English
@@ -90,6 +106,9 @@ export const en = {
   heroCta: 'Start with fitness',
   scroll: 'Scroll to enter',
   stepHint: 'Swipe sideways or tap a step',
+  comingSoon: 'Coming soon!',
+  comingSoonShort: 'Soon',
+  comingSoonHint: 'More steps coming soon!',
   stepWord: 'Step',
   of: 'of',
 
@@ -221,6 +240,9 @@ export const sl = {
   heroCta: 'Začni s fitnesom',
   scroll: 'Podrsaj za vstop',
   stepHint: 'Podrsaj vstran ali izberi korak',
+  comingSoon: 'Kmalu!',
+  comingSoonShort: 'Kmalu',
+  comingSoonHint: 'Več korakov prihaja kmalu!',
   stepWord: 'Korak',
   of: 'od',
 
