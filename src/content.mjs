@@ -33,7 +33,7 @@ export const site = {
   // site posts straight to it, so no secret key is needed. While empty, the
   // forms show a "not connected yet" message. See docs/brevo-setup.md.
   brevo: {
-    waitlistFormUrl: '',
+    waitlistFormUrl: 'https://977721e9.sibforms.com/serve/MUIFACpYtEjMq51trurH3hPor41RRZZhD8MDWT6uvq4mrcFr1sgoq32TQcjc7H72_LIkHwoFXWPCAX4b-GTPIWJMn_HEF-7OZdwkqyVPeKvz2tNdWrPtefMIIzc6vob1pCEtleaFVI2Gic3GPf7MZkychoPFTTpT5MBbiW9iPF9eSsgnJ-_3HYTq72XYbM1Bnga8gWDadyPjhJ4-2w==',
     contactFormUrl: '',
   },
 };
@@ -163,8 +163,8 @@ export const en = {
     ],
     waitConsent: 'I agree that Delta Studio may email me about the opening and the presale. I can unsubscribe at any time.',
     waitSubmit: 'Join the list',
-    waitDoneTitle: 'Thank you, you’re on the list.',
-    waitDoneBody: 'When the presale opens, you’ll be the first to hear from us.',
+    waitDoneTitle: 'Thank you! Please check your email.',
+    waitDoneBody: 'We’ve sent you a link to confirm your sign-up. Once you click it, you’re on the list — and when the presale opens, you’ll be the first to hear from us.',
     contactConsent: 'I agree that Delta Studio may use my details to reply to this message.',
     contactSubmit: 'Send message',
     contactDoneTitle: 'Thank you, your message is on its way.',
@@ -293,8 +293,8 @@ export const sl = {
     ],
     waitConsent: 'Strinjam se, da mi Delta Studio pošilja obvestila o odprtju in predprodaji. Odjava je možna kadar koli.',
     waitSubmit: 'Prijava na seznam',
-    waitDoneTitle: 'Hvala, ste na seznamu.',
-    waitDoneBody: 'Ko odpremo predprodajo, vam pišemo prvim.',
+    waitDoneTitle: 'Hvala! Preverite e-pošto.',
+    waitDoneBody: 'Poslali smo vam povezavo za potrditev prijave. Ko jo kliknete, ste na seznamu – in ko odpremo predprodajo, vam pišemo prvim.',
     contactConsent: 'Strinjam se, da Delta Studio moje podatke uporabi za odgovor na to sporočilo.',
     contactSubmit: 'Pošlji sporočilo',
     contactDoneTitle: 'Hvala, sporočilo je poslano.',
