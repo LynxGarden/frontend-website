@@ -108,13 +108,12 @@ write(
 );
 
 // --- generated SVG assets --------------------------------------------------
-// Brand favicon: rounded square with a delta (Δ) triangle.
+// Brand favicon: the Delta Studio mark (open triangle) on forest green.
 write(
   'assets/img/favicon.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="16" fill="#004225"/>
-  <path d="M32 16 48 46H16Z" fill="none" stroke="#F5F1E8" stroke-width="5.5" stroke-linejoin="round"/>
-  <circle cx="48" cy="16" r="4" fill="#E8B23A"/>
+  <g transform="translate(12 14.4) scale(0.425) translate(-3 -9.59)" fill="none" stroke="#F5F1E8" stroke-width="12" stroke-linecap="round"><line x1="41" y1="15.59" x2="9" y2="71.01"/><line x1="59" y1="15.59" x2="91" y2="71.01"/><line x1="18" y1="86.6" x2="82" y2="86.6"/></g>
 </svg>
 `
 );
@@ -125,10 +124,9 @@ write(
   'assets/img/og-image.svg',
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#004225"/>
-  <rect x="64" y="64" width="72" height="72" rx="18" fill="#F5F1E8"/>
-  <path d="M100 82 124 124H76Z" fill="none" stroke="#004225" stroke-width="7" stroke-linejoin="round"/>
+  <g transform="translate(52 52) scale(1.5)"><g transform="scale(0.6) translate(-3 -9.59)" fill="none" stroke="#F5F1E8" stroke-width="12" stroke-linecap="round"><line x1="41" y1="15.59" x2="9" y2="71.01"/><line x1="59" y1="15.59" x2="91" y2="71.01"/><line x1="18" y1="86.6" x2="82" y2="86.6"/></g></g>
   <text x="160" y="120" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#F5F1E8">Delta Studio</text>
-  <text x="64" y="380" font-family="Georgia, serif" font-size="92" font-weight="700" fill="#F5F1E8">Tri stroke, ena sprememba.</text>
+  <text x="64" y="380" font-family="Georgia, serif" font-size="78" font-weight="700" fill="#F5F1E8">Tri stroke, ena sprememba.</text>
   <text x="64" y="470" font-family="system-ui, sans-serif" font-size="36" fill="#E8B23A">Vadba za moč · Pilates · Fizioterapija</text>
   <text x="64" y="540" font-family="system-ui, sans-serif" font-size="32" fill="rgba(245,241,232,0.8)">Bežigrad, Ljubljana · odpiramo marca 2027</text>
 </svg>
