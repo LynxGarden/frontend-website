@@ -1,51 +1,41 @@
 // ---------------------------------------------------------------------------
-// Lynx Studio — content source of truth (EN + SL)
+// Delta Studio — content source of truth (EN + SL)
 // Edit copy / business data here, then run `node build.mjs` to regenerate HTML.
-// All placeholder values that must be replaced before launch are tracked in
-// docs/todo.md.
+// Open items (missing data, Brevo setup) are tracked in docs/todo.md.
 // ---------------------------------------------------------------------------
 
 // Global, language-independent configuration ------------------------------
 export const site = {
-  // Canonical origin + base path. GitHub Pages project site is served under
-  // /frontend-app/. If you move to a custom domain at the root, set baseUrl to
-  // e.g. "https://lynxstudio.si" and basePath to "/". See docs/todo.md.
+  // Canonical origin + base path. The site is served from GitHub Pages under
+  // /frontend-website/. On a custom domain at the root, set basePath to "/".
   baseUrl: 'https://lynxgarden.github.io',
-  basePath: '/frontend-app/',
+  basePath: '/frontend-website/',
 
-  brand: 'Lynx Studio',
-  legalName: 'Lynx Studio',
+  brand: 'Delta Studio',
+  tagline: { sl: 'vadbeni center · fizioterapija · pilates', en: 'training centre · physiotherapy · pilates' },
 
-  // --- NAP (Name, Address, Phone) — PLACEHOLDER, replace before launch ------
-  street: 'Trg republike 3',
+  // Address (real) — Bežigrad, Ljubljana.
+  street: 'Mašera-Spasićeva ulica 8',
   postalCode: '1000',
   city: 'Ljubljana',
+  district: 'Bežigrad',
   region: 'Osrednjeslovenska',
   country: 'SI',
   countryName: 'Slovenia',
-  // Approx. Ljubljana centre — replace with the studio's real coordinates.
-  latitude: 46.0511,
-  longitude: 14.5051,
+  latitude: 46.07611,
+  longitude: 14.50866,
 
-  email: 'hello@lynxstudio.si',
-  phone: '+386 1 234 5678',
-  phoneHref: '+38612345678',
+  openingYear: '2027',
+  copyrightYear: '2026',
 
-  priceRange: '€€',
-  currency: 'EUR',
-  foundingYear: '2026',
-
-  // Social / citation profiles for sameAs — replace or remove as needed.
-  social: [
-    'https://www.instagram.com/lynxstudio',
-    'https://www.facebook.com/lynxstudio',
-  ],
-
-  // Opening hours, machine-readable (24h). Keep in sync with the human copy.
-  openingHours: [
-    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '06:30', closes: '22:00' },
-    { days: ['Saturday', 'Sunday'], opens: '08:00', closes: '18:00' },
-  ],
+  // Brevo hosted forms (Brevo → Contacts → Forms → Share → "Use the form URL").
+  // Paste each form's URL, e.g. https://xxxx.sibforms.com/serve/MUIFA... — the
+  // site posts straight to it, so no secret key is needed. While empty, the
+  // forms show a "not connected yet" message. See docs/brevo-setup.md.
+  brevo: {
+    waitlistFormUrl: '',
+    contactFormUrl: '',
+  },
 };
 
 // The interactive story carousels. Icons map to src/icons.mjs keys.
@@ -103,6 +93,9 @@ export const journeyMeta = {
   icons: JOURNEY_ICONS, videos: JOURNEY_VIDEOS, images: JOURNEY_IMAGES, ready: JOURNEY_UNLOCKED,
 };
 
+// Photo next to the waitlist form (same stand-in set as above).
+export const waitlistImage = unsplash('photo-1717500251997-80b234166d00'); // reformer studio
+
 // ---------------------------------------------------------------------------
 // English
 // ---------------------------------------------------------------------------
@@ -111,20 +104,19 @@ export const en = {
   dir: 'ltr',
   localeTag: 'en',
 
-  seoTitle: 'Lynx Studio — Fitness, Pilates & Physiotherapy in Ljubljana',
+  seoTitle: 'Delta Studio — Strength Training, Pilates & Physiotherapy in Bežigrad, Ljubljana',
   seoDescription:
-    'Lynx Studio in Ljubljana combines a coached fitness floor, reformer pilates and physiotherapy under one roof, working from the same plan. Book a visit.',
-  ogImageAlt: 'Lynx Studio — fitness, pilates and physiotherapy in Ljubljana',
+    'Delta Studio brings strength training, pilates and physiotherapy under one roof in Bežigrad, Ljubljana. Opening March 2027 — join the waitlist.',
+  ogImageAlt: 'Delta Studio — strength training, pilates and physiotherapy in Ljubljana',
 
-  navHome: 'Home', navFitness: 'Fitness', navPilates: 'Pilates', navPhysio: 'Physiotherapy',
-  navPricing: 'Pricing', navContacts: 'Contacts', book: 'Book a visit',
+  navHome: 'Home', navFitness: 'Strength training', navPilates: 'Pilates', navPhysio: 'Physiotherapy',
+  navStart: 'How we start', navContacts: 'Contact', waitlistCta: 'Join the waitlist',
   skipToContent: 'Skip to content',
 
-  heroBadge: 'One studio · Three practices',
-  heroTitle: 'Train, stretch and recover under one roof.',
+  heroBadge: 'Bežigrad · opening March 2027',
+  heroTitle: 'Three disciplines, one change.',
   heroBody:
-    'Lynx is a fitness floor, a pilates studio and a physiotherapy room that talk to each other. Follow a week from the inside — five moments, three practices, one loop.',
-  heroCta: 'Start with fitness',
+    'Strength training, pilates and physiotherapy under one roof. A programme built around you, and a team that knows you by name.',
   scroll: 'Scroll to enter',
   stepHint: 'Swipe sideways or tap a step',
   comingSoon: 'Coming soon!',
@@ -132,238 +124,233 @@ export const en = {
   stepWord: 'Step',
   of: 'of',
 
-  loopKicker: 'The loop', loopTitle: 'Three practices, one plan.',
-  loopFitness: 'Strength and conditioning on a written programme. Coaches on the floor, not behind a desk.',
-  loopPilates: 'Reformer and mat work that gives your training the range it needs. Six people per class, maximum.',
-  loopPhysio: 'Assessment, hands-on treatment and a plan your coach can read. Same building, same notes.',
-
-  teamKicker: 'Team', teamTitle: 'The people on the floor.',
-  team: [
-    { name: 'Maja Vidmar', role: 'Head coach · Strength' },
-    { name: 'Eva Kralj', role: 'Reformer pilates' },
-    { name: 'Tomaž Rus', role: 'Physiotherapist · MSc' },
-    { name: 'Rok Petrič', role: 'Conditioning · Mobility' },
+  loopKicker: 'Three disciplines', loopTitle: 'Three disciplines, one plan.',
+  loop: [
+    { title: 'Strength training', body: 'Structured training that fits your schedule and your needs. An onboarding month with a dedicated coach and an individual programme built for you.' },
+    { title: 'Mat and reformer pilates', body: 'Classical pilates on the mat and on the reformer — for a strong core, better posture and mobility, and as a natural next step after physiotherapy.' },
+    { title: 'Physiotherapy', body: 'Assessment, treatment and a safe return to movement with an experienced physiotherapy team. Your physio and your coach work together, so nobody starts from scratch.' },
   ],
 
-  priceKicker: 'Membership', priceTitle: 'Pick the loop you need.', perMonth: '/ month',
-  plans: [
-    {
-      name: 'Floor', price: 49, badge: null,
-      desc: 'Open gym and coached strength sessions.',
-      features: ['Unlimited gym floor access', 'Written programme, updated monthly', 'Two coached sessions a week'],
-      cta: 'Choose Floor', featured: false,
-    },
-    {
-      name: 'Loop', price: 89, badge: 'Most taken',
-      desc: 'Fitness and pilates, planned together.',
-      features: ['Everything in Floor', 'Six reformer classes a month', 'Quarterly physio screening'],
-      cta: 'Choose Loop', featured: true,
-    },
-    {
-      name: 'Recovery', price: 129, badge: null,
-      desc: 'Physiotherapy-led, for coming back from an injury.',
-      features: ['Weekly physiotherapy session', 'Rehab programme on the gym floor', 'Private reformer, twice a month'],
-      cta: 'Choose Recovery', featured: false,
-    },
+  startKicker: 'How we start', startTitle: 'Not just a membership card — a plan.',
+  startBody: 'We guide everyone step by step, from the first conversation to training safely on your own.',
+  start: [
+    { title: 'First conversation', body: 'We get to know you and assess how you move.' },
+    { title: 'Onboarding programme', body: 'A month with your own dedicated coach.' },
+    { title: 'Guided training', body: 'A programme built around your schedule and your needs.' },
+    { title: 'Independent and healthy', body: 'And if an injury comes, physiotherapy and pilates are in the same building.' },
   ],
 
-  testKicker: 'Members', testTitle: 'What people say after a month.',
-  testimonials: [
-    { quote: '“I came in for a bad shoulder and stayed for the training. Nobody made me start over.”', name: 'Neža M.', meta: 'Member, 2 years' },
-    { quote: '“The physio and my coach share notes. I stopped having to explain myself twice.”', name: 'Andrej L.', meta: 'Member, 8 months' },
-    { quote: '“Two reformer classes a week and my squat finally looks like a squat.”', name: 'Nina B.', meta: 'Member, 1 year' },
+  memberKicker: 'Membership', memberTitle: 'Prices are announced before presale.',
+  memberBody: 'People on the waitlist hear them first.',
+  memberPerks: [
+    'Onboarding month with individual sessions',
+    'A dedicated coach and an individual programme',
+    'Memberships for 1, 3, 6 or 12 months, no joining fee',
+    'Discount when you combine services',
+    'Locker and towel included',
   ],
+
+  waitKicker: 'Waitlist', waitTitle: 'Be among the first.',
+  waitBody: 'Join the waitlist and be the first to hear about the presale and our opening date.',
+  waitImageAlt: 'Reformer pilates studio',
+  form: {
+    name: 'Name', email: 'Email', message: 'Message',
+    interests: 'What are you interested in?',
+    interestOptions: [
+      { value: 'vadba', label: 'Strength training' },
+      { value: 'pilates', label: 'Pilates' },
+      { value: 'fizioterapija', label: 'Physiotherapy' },
+    ],
+    waitConsent: 'I agree that Delta Studio may email me about the opening and the presale. I can unsubscribe at any time.',
+    waitSubmit: 'Join the list',
+    waitDoneTitle: 'Thank you, you’re on the list.',
+    waitDoneBody: 'When the presale opens, you’ll be the first to hear from us.',
+    contactConsent: 'I agree that Delta Studio may use my details to reply to this message.',
+    contactSubmit: 'Send message',
+    contactDoneTitle: 'Thank you, your message is on its way.',
+    contactDoneBody: 'We’ll get back to you by email.',
+    sending: 'Sending…',
+    errRequired: 'Please fill in the highlighted fields.',
+    errEmail: 'Please enter a valid email address.',
+    errConsent: 'Please tick the consent box.',
+    errSend: 'Something went wrong. Please try again in a moment.',
+    errSetup: 'This form isn’t connected yet. Please try again soon.',
+  },
 
   faqKicker: 'Questions', faqTitle: 'Before you come in.',
   faq: [
-    {
-      q: 'Do I need a referral to book physiotherapy?',
-      a: "No. You can book an assessment directly, and you don't have to be a member. If something turns up, we'll tell you what training around it looks like.",
-    },
-    {
-      q: "I've never used a reformer. Is that a problem?",
-      a: 'Every first class is an intro class. Six people per session means the instructor gets to you within the first minute.',
-    },
-    {
-      q: 'Can I use only one of the three?',
-      a: 'Yes. The Floor membership is gym only, and physiotherapy can be booked as a single session. Most people end up using two.',
-    },
-    {
-      q: 'What should I bring on the first visit?',
-      a: 'Indoor shoes, a towel and grip socks for pilates — we sell those at the desk if you forget.',
-    },
+    { q: 'When do you open?', a: 'We open in March 2027. People on the waitlist will hear the exact date first.' },
+    { q: 'Where are you?', a: 'At Mašera-Spasićeva ulica 8 in Bežigrad, a 2-minute walk from Dunajska cesta.' },
+    { q: 'How does getting started work?', a: 'Everyone starts with a first conversation and an onboarding month with their own dedicated coach. Then you choose the membership that suits you.' },
+    { q: 'Can I use just one service?', a: 'Yes. Every service can be booked on its own, and combining them costs less.' },
   ],
 
-  contactTitle: 'Come and look around.',
-  hours: 'Hours', hours1: 'Mon–Fri 06:30–22:00', hours2: 'Sat–Sun 08:00–18:00',
-  reach: 'Reach us', studioLabel: 'Studio',
-  footerLine: 'Fitness. Pilates. Physiotherapy.',
+  contactKicker: 'Contact', contactTitle: 'Around the corner, 2 minutes from Dunajska.',
+  addressLabel: 'Address', writeLabel: 'Write to us',
+  directions: 'Open in Google Maps',
+  mapTitle: 'Map: Delta Studio, Mašera-Spasićeva ulica 8, Ljubljana',
 
-  slotCoach: ['Portrait — head coach', 'Portrait — pilates instructor', 'Portrait — physiotherapist', 'Portrait — conditioning coach'],
-  slotPhoto: 'Member photo', slotMap: 'Map or studio exterior',
+  footerLine: 'Strength training. Pilates. Physiotherapy.',
 
   journeys: [
     {
-      id: 'fitness', label: 'Fitness',
+      id: 'fitness', label: 'Strength training',
       steps: [
-        { title: 'Warm up', body: 'Ten minutes on the bike, then a mobility flow. Nothing heroic — you are just telling your body what is about to happen.', hint: 'POV: warming up on the mat, 06:40' },
-        { title: 'The main lift', body: "Squat, press, pull. Your coach wrote today's session last week, and the load goes up when your form says it can.", hint: 'POV: hands on the barbell, rack in front' },
-        { title: 'A nod from the floor', body: 'Someone walks past, checks your setup, moves one foot two centimetres. You feel the difference on the next rep.', hint: 'POV: coach walking past, giving a nod' },
-        { title: 'Wind down', body: 'Five minutes of breathing and easy stretching before you leave the room. This is where the session actually settles.', hint: 'POV: sitting on the floor, cooling down' },
-        { title: 'Next door: pilates', body: 'Hips tight from the squats. The reformer studio is through the next door, and the instructor already knows what you lifted.', hint: 'POV: walking toward the pilates studio door' },
+        { title: 'Warm up', body: 'Ten minutes on the bike, then mobility. Nothing heroic — you are just telling your body what comes next.', hint: 'POV: warming up on the mat, 06:40' },
+        { title: 'The main lift', body: "Squat, press, pull. Your coach wrote today's session last week, and the weight goes up when your technique allows it.", hint: 'POV: hands on the barbell, rack in front' },
+        { title: 'A nod from the floor', body: 'Someone stops, checks your setup and moves one foot two centimetres. You feel the difference on the next rep.', hint: 'POV: coach walking past, giving a nod' },
+        { title: 'Wind down', body: 'Five minutes of breathing and easy stretching before you leave the room. This is where the session really settles.', hint: 'POV: sitting on the floor, cooling down' },
+        { title: 'Next door: pilates', body: 'Hips tight after the squats. The pilates studio is through the next door, and the instructor already knows what you lifted.', hint: 'POV: walking toward the pilates studio door' },
       ],
     },
     {
       id: 'pilates', label: 'Pilates',
       steps: [
-        { title: 'Set up on the reformer', body: 'Feet on the bar, shoulders against the blocks. The instructor sets your spring tension before you do anything else.', hint: 'POV: lying on the reformer, looking up' },
+        { title: 'Set up on the reformer', body: 'Feet on the bar, shoulders against the blocks. The instructor sets your springs before you do anything else.', hint: 'POV: lying on the reformer, looking up' },
         { title: 'Find the breath', body: 'Four counts in, six out. Everything after this depends on it, which is why nobody rushes this part.', hint: 'POV: ribcage rising, hands on stomach' },
-        { title: 'Load the springs', body: 'Footwork, then long stretch. The carriage moves slowly on purpose — slow is where the control lives.', hint: 'POV: hands on the straps, carriage moving' },
+        { title: 'Load the springs', body: 'Footwork first, then long stretch. The carriage moves slowly on purpose — slow is where the control lives.', hint: 'POV: hands on the straps, carriage moving' },
         { title: 'Deliberate core work', body: 'Six people in the room, so the correction comes to you by name. Ten good repetitions beat thirty rushed ones.', hint: 'POV: instructor correcting your position' },
-        { title: 'Once a week: physiotherapy', body: 'Something in the left hip is not tracking. The physio room is at the end of the corridor and Thursday is free.', hint: 'POV: walking down the corridor to physio' },
+        { title: 'Once a week: physiotherapy', body: 'Something in the left hip is not tracking. The physio room is at the end of the corridor, and Thursday is free.', hint: 'POV: walking down the corridor to physio' },
       ],
     },
     {
       id: 'physio', label: 'Physiotherapy',
       steps: [
-        { title: 'The assessment', body: 'Twenty minutes of questions and movement tests. You describe the pain once, and it goes into notes your coach can read.', hint: 'POV: physio testing your shoulder range' },
+        { title: 'The assessment', body: 'Twenty minutes of questions and movement tests. You describe the pain once, and your coach can read the notes too.', hint: 'POV: physio testing your shoulder range' },
         { title: 'Hands on', body: 'Soft tissue work and joint mobilisation on the table. Uncomfortable in places, but never a surprise.', hint: 'POV: on the treatment table, ceiling above' },
-        { title: 'Corrective loading', body: 'The same movement that hurt, rebuilt with less load and better order. Three exercises, not fifteen.', hint: 'POV: doing corrective work with a band' },
-        { title: 'Your week, written down', body: 'What to train, what to leave alone and when to come back. It lands in the same plan as your gym sessions.', hint: 'POV: reading the plan on the tablet' },
-        { title: 'Back to the floor', body: 'Cleared for the squat rack with a lighter top set. The loop closes where it started, one week wiser.', hint: 'POV: walking back onto the gym floor' },
+        { title: 'Corrective loading', body: 'The same movement that hurt, rebuilt with less load and a better order. Three exercises, not fifteen.', hint: 'POV: doing corrective work with a band' },
+        { title: 'Your week, written down', body: 'What to train, what to leave alone and when to come back. It all goes into the same plan as your training.', hint: 'POV: reading the plan on the tablet' },
+        { title: 'Back to the floor', body: 'Cleared to squat, with a lighter top set. The loop closes where it started — one week wiser.', hint: 'POV: walking back onto the gym floor' },
       ],
     },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// Slovenian
+// Slovenian (copy from the Delta Studio reference page)
 // ---------------------------------------------------------------------------
 export const sl = {
   lang: 'sl',
   dir: 'ltr',
   localeTag: 'sl',
 
-  seoTitle: 'Lynx Studio — Fitnes, pilates in fizioterapija v Ljubljani',
+  seoTitle: 'Delta Studio — vadba za moč, pilates in fizioterapija na Bežigradu',
   seoDescription:
-    'Lynx Studio v Ljubljani združuje vodeno fitnes dvorano, pilates na reformerju in fizioterapijo pod eno streho, po istem načrtu. Rezerviraj obisk.',
-  ogImageAlt: 'Lynx Studio — fitnes, pilates in fizioterapija v Ljubljani',
+    'Delta Studio združuje vadbo za moč, pilates in fizioterapijo pod eno streho na Bežigradu v Ljubljani. Odpiramo marca 2027 — prijavite se na seznam čakajočih.',
+  ogImageAlt: 'Delta Studio — vadba za moč, pilates in fizioterapija v Ljubljani',
 
-  navHome: 'Domov', navFitness: 'Fitnes', navPilates: 'Pilates', navPhysio: 'Fizioterapija',
-  navPricing: 'Cenik', navContacts: 'Kontakt', book: 'Rezerviraj obisk',
+  navHome: 'Domov', navFitness: 'Vadba za moč', navPilates: 'Pilates', navPhysio: 'Fizioterapija',
+  navStart: 'Kako začnemo', navContacts: 'Kontakt', waitlistCta: 'Na seznam čakajočih',
   skipToContent: 'Preskoči na vsebino',
 
-  heroBadge: 'En studio · Tri prakse',
-  heroTitle: 'Vadba, razteg in okrevanje pod eno streho.',
+  heroBadge: 'Bežigrad · odpiramo marca 2027',
+  heroTitle: 'Tri stroke, ena sprememba.',
   heroBody:
-    'Lynx je fitnes dvorana, pilates studio in fizioterapevtska ordinacija, ki med sabo sodelujejo. Spremljaj teden od znotraj — pet trenutkov, tri prakse, en krog.',
-  heroCta: 'Začni s fitnesom',
-  scroll: 'Podrsaj za vstop',
-  stepHint: 'Podrsaj vstran ali izberi korak',
+    'Vadba za moč, pilates in fizioterapija pod eno streho. Program po meri in ekipa, ki vas pozna po imenu.',
+  scroll: 'Podrsajte za vstop',
+  stepHint: 'Podrsajte vstran ali izberite korak',
   comingSoon: 'Kmalu!',
   comingSoonShort: 'Kmalu',
   stepWord: 'Korak',
   of: 'od',
 
-  loopKicker: 'Krog', loopTitle: 'Tri prakse, en načrt.',
-  loopFitness: 'Moč in kondicija po zapisanem programu. Trenerji so v dvorani, ne za mizo.',
-  loopPilates: 'Delo na reformerju in blazini, ki tvoji vadbi da potreben obseg. Največ šest ljudi na uro.',
-  loopPhysio: 'Ocena, ročna terapija in načrt, ki ga tvoj trener lahko prebere. Ista stavba, isti zapisi.',
-
-  teamKicker: 'Ekipa', teamTitle: 'Ljudje v dvorani.',
-  team: [
-    { name: 'Maja Vidmar', role: 'Glavna trenerka · Moč' },
-    { name: 'Eva Kralj', role: 'Pilates na reformerju' },
-    { name: 'Tomaž Rus', role: 'Fizioterapevt · mag.' },
-    { name: 'Rok Petrič', role: 'Kondicija · Gibljivost' },
+  loopKicker: 'Tri stroke', loopTitle: 'Tri stroke, en načrt.',
+  loop: [
+    { title: 'Vadba za moč', body: 'Strukturiran trening, prilagojen vašemu urniku in potrebam. Uvajalni mesec s trenerjem – skrbnikom in individualni program po meri.' },
+    { title: 'Pilates na blazini in reformerju', body: 'Klasični pilates na blazini in na reformerju – za močno jedro, boljšo držo in gibljivost, tudi kot nadaljevanje fizioterapije.' },
+    { title: 'Fizioterapija', body: 'Ocena, terapija in varna vrnitev v gibanje z izkušeno fizioterapevtsko ekipo. Fizioterapevt in trener sodelujeta, zato nihče ne začenja znova.' },
   ],
 
-  priceKicker: 'Članstvo', priceTitle: 'Izberi krog, ki ga potrebuješ.', perMonth: '/ mesec',
-  plans: [
-    {
-      name: 'Dvorana', price: 49, badge: null,
-      desc: 'Prost dostop do dvorane in vodeni treningi moči.',
-      features: ['Neomejen dostop do dvorane', 'Zapisan program, obnovljen vsak mesec', 'Dva vodena treninga na teden'],
-      cta: 'Izberi Dvorano', featured: false,
-    },
-    {
-      name: 'Krog', price: 89, badge: 'Najbolj izbrano',
-      desc: 'Fitnes in pilates, načrtovana skupaj.',
-      features: ['Vse iz paketa Dvorana', 'Šest ur na reformerju mesečno', 'Fizioterapevtski pregled vsako četrtletje'],
-      cta: 'Izberi Krog', featured: true,
-    },
-    {
-      name: 'Okrevanje', price: 129, badge: null,
-      desc: 'Vodeno s fizioterapijo, za vrnitev po poškodbi.',
-      features: ['Fizioterapija vsak teden', 'Rehabilitacijski program v dvorani', 'Zasebna ura na reformerju, dvakrat mesečno'],
-      cta: 'Izberi Okrevanje', featured: false,
-    },
+  startKicker: 'Kako začnemo', startTitle: 'Ne dobite samo karte, ampak načrt.',
+  startBody: 'Vsakega vodimo korak za korakom – od prvega pogovora do samostojne, varne vadbe.',
+  start: [
+    { title: 'Uvodni pogovor', body: 'Spoznamo vas in ocenimo vaše gibanje.' },
+    { title: 'Uvajalni program', body: 'Mesec dni s svojim trenerjem – skrbnikom.' },
+    { title: 'Vodena vadba', body: 'Program po meri, prilagojen vašemu urniku in potrebam.' },
+    { title: 'Samostojni in zdravi', body: 'Ko pride poškodba, sta fizioterapija in pilates v isti stavbi.' },
   ],
 
-  testKicker: 'Člani', testTitle: 'Kaj pravijo po prvem mesecu.',
-  testimonials: [
-    { quote: '„Prišla sem zaradi bolečega ramena in ostala zaradi treningov. Nihče mi ni rekel, naj začnem od začetka.“', name: 'Neža M.', meta: 'Članica, 2 leti' },
-    { quote: '„Fizioterapevt in trener si delita zapise. Ni mi več treba vsega razlagati dvakrat.“', name: 'Andrej L.', meta: 'Član, 8 mesecev' },
-    { quote: '„Dve uri na reformerju na teden in moj počep končno izgleda kot počep.“', name: 'Nina B.', meta: 'Članica, 1 leto' },
+  memberKicker: 'Članstvo', memberTitle: 'Cene objavimo pred predprodajo.',
+  memberBody: 'Prijavljeni na seznam čakajočih jih izvedo prvi.',
+  memberPerks: [
+    'Uvajalni mesec z individualnimi treningi',
+    'Trener – skrbnik in individualni program',
+    'Karte za 1, 3, 6 ali 12 mesecev, brez vpisnine',
+    'Popust ob kombinaciji storitev',
+    'Omarica in brisača vključeni',
   ],
 
-  faqKicker: 'Vprašanja', faqTitle: 'Preden prideš.',
+  waitKicker: 'Seznam čakajočih', waitTitle: 'Bodite med prvimi.',
+  waitBody: 'Prijavite se na seznam čakajočih in prvi izveste za predprodajo in datum odprtja.',
+  waitImageAlt: 'Studio za pilates z reformerji',
+  form: {
+    name: 'Ime', email: 'E-pošta', message: 'Sporočilo',
+    interests: 'Kaj vas zanima?',
+    interestOptions: [
+      { value: 'vadba', label: 'Vadba za moč' },
+      { value: 'pilates', label: 'Pilates' },
+      { value: 'fizioterapija', label: 'Fizioterapija' },
+    ],
+    waitConsent: 'Strinjam se, da mi Delta Studio pošilja obvestila o odprtju in predprodaji. Odjava je možna kadar koli.',
+    waitSubmit: 'Prijava na seznam',
+    waitDoneTitle: 'Hvala, ste na seznamu.',
+    waitDoneBody: 'Ko odpremo predprodajo, vam pišemo prvim.',
+    contactConsent: 'Strinjam se, da Delta Studio moje podatke uporabi za odgovor na to sporočilo.',
+    contactSubmit: 'Pošlji sporočilo',
+    contactDoneTitle: 'Hvala, sporočilo je poslano.',
+    contactDoneBody: 'Odgovorili vam bomo po e-pošti.',
+    sending: 'Pošiljam …',
+    errRequired: 'Izpolnite označena polja.',
+    errEmail: 'Vnesite veljaven e-poštni naslov.',
+    errConsent: 'Označite polje s soglasjem.',
+    errSend: 'Nekaj je šlo narobe. Poskusite znova čez trenutek.',
+    errSetup: 'Obrazec še ni povezan. Poskusite znova kmalu.',
+  },
+
+  faqKicker: 'Vprašanja', faqTitle: 'Preden pridete.',
   faq: [
-    {
-      q: 'Ali za fizioterapijo potrebujem napotnico?',
-      a: 'Ne. Oceno stanja lahko rezerviraš neposredno in ni treba biti član. Če se kaj pokaže, ti povemo, kako izgleda vadba ob tem.',
-    },
-    {
-      q: 'Reformerja še nisem uporabljal. Je to težava?',
-      a: 'Vsaka prva ura je uvodna ura. Šest ljudi na uro pomeni, da je inštruktorica pri tebi v prvi minuti.',
-    },
-    {
-      q: 'Ali lahko uporabljam samo eno od treh?',
-      a: 'Da. Članstvo Dvorana je samo za dvorano, fizioterapijo pa lahko rezerviraš kot posamezen termin. Večina ljudi na koncu uporablja dve.',
-    },
-    {
-      q: 'Kaj naj prinesem na prvi obisk?',
-      a: 'Notranje copate, brisačo in nogavice z oprijemom za pilates — če jih pozabiš, jih dobiš na recepciji.',
-    },
+    { q: 'Kdaj odprete?', a: 'Odpiramo marca 2027. Natančen datum najprej sporočimo prijavljenim na seznam čakajočih.' },
+    { q: 'Kje ste?', a: 'Na Mašera-Spasićevi ulici 8 na Bežigradu, 2 minuti peš z Dunajske ceste.' },
+    { q: 'Kako poteka začetek?', a: 'Vsak začne z uvodnim pogovorom in uvajalnim mesecem s svojim trenerjem – skrbnikom. Nato izberete karto, ki vam ustreza.' },
+    { q: 'Lahko obiskujem samo eno storitev?', a: 'Da. Vsako storitev lahko obiskujete posebej, ob kombinaciji pa je cena nižja.' },
   ],
 
-  contactTitle: 'Pridi pogledat.',
-  hours: 'Odprto', hours1: 'Pon–Pet 06:30–22:00', hours2: 'Sob–Ned 08:00–18:00',
-  reach: 'Kontakt', studioLabel: 'Studio',
-  footerLine: 'Fitnes. Pilates. Fizioterapija.',
+  contactKicker: 'Kontakt', contactTitle: 'Za vogalom, 2 minuti z Dunajske.',
+  addressLabel: 'Naslov', writeLabel: 'Pišite nam',
+  directions: 'Odpri v Google Zemljevidih',
+  mapTitle: 'Zemljevid: Delta Studio, Mašera-Spasićeva ulica 8, Ljubljana',
 
-  slotCoach: ['Portret — glavna trenerka', 'Portret — inštruktorica pilatesa', 'Portret — fizioterapevt', 'Portret — kondicijski trener'],
-  slotPhoto: 'Fotografija člana', slotMap: 'Zemljevid ali zunanjost studia',
+  footerLine: 'Vadba za moč. Pilates. Fizioterapija.',
 
   journeys: [
     {
-      id: 'fitness', label: 'Fitnes',
+      id: 'fitness', label: 'Vadba za moč',
       steps: [
-        { title: 'Ogrevanje', body: 'Deset minut na kolesu, nato gibljivost. Nič junaškega — telesu samo poveš, kaj sledi.', hint: 'POV: ogrevanje na blazini, 06:40' },
-        { title: 'Glavni dvig', body: 'Počep, potisk, poteg. Trener je današnji trening napisal prejšnji teden, teža pa naraste, ko to dopusti tehnika.', hint: 'POV: roke na drogu, stojalo pred tabo' },
-        { title: 'Prikimavanje s parketa', body: 'Nekdo se ustavi, pogleda postavitev in premakne stopalo za dva centimetra. Razliko začutiš pri naslednji ponovitvi.', hint: 'POV: trener gre mimo in prikima' },
-        { title: 'Umirjanje', body: 'Pet minut dihanja in lahkega raztezanja, preden zapustiš dvorano. Tu se trening zares usede.', hint: 'POV: sedenje na tleh, ohlajanje' },
-        { title: 'Naslednja vrata: pilates', body: 'Kolki so po počepih tesni. Pilates studio je za naslednjimi vrati, inštruktorica pa že ve, kaj si dvigoval.', hint: 'POV: hoja proti vratom pilates studia' },
+        { title: 'Ogrevanje', body: 'Deset minut na kolesu, nato gibljivost. Nič junaškega – telesu samo poveste, kaj sledi.', hint: 'POV: ogrevanje na blazini, 06:40' },
+        { title: 'Glavni dvig', body: 'Počep, potisk, poteg. Trener je današnji trening napisal prejšnji teden, teža pa naraste, ko to dopusti tehnika.', hint: 'POV: roke na drogu, stojalo pred vami' },
+        { title: 'Prikimavanje s parketa', body: 'Nekdo se ustavi, pogleda postavitev in premakne stopalo za dva centimetra. Razliko začutite pri naslednji ponovitvi.', hint: 'POV: trener gre mimo in prikima' },
+        { title: 'Umirjanje', body: 'Pet minut dihanja in lahkega raztezanja, preden zapustite dvorano. Tu se trening zares usede.', hint: 'POV: sedenje na tleh, ohlajanje' },
+        { title: 'Naslednja vrata: pilates', body: 'Kolki so po počepih tesni. Pilates studio je za naslednjimi vrati, inštruktorica pa že ve, kaj ste dvigovali.', hint: 'POV: hoja proti vratom pilates studia' },
       ],
     },
     {
       id: 'pilates', label: 'Pilates',
       steps: [
-        { title: 'Namestitev na reformerju', body: 'Stopala na drog, rame ob blazine. Inštruktorica nastavi vzmeti, preden narediš karkoli drugega.', hint: 'POV: ležanje na reformerju, pogled navzgor' },
-        { title: 'Poišči dih', body: 'Štiri štetja vdih, šest izdih. Vse nadaljnje je odvisno od tega, zato nihče ne hiti.', hint: 'POV: prsni koš se dviga, roke na trebuhu' },
-        { title: 'Obremeni vzmeti', body: 'Najprej stopala, nato dolgi razteg. Voziček se premika počasi z namenom — v počasnem je nadzor.', hint: 'POV: roke na jermenih, voziček se premika' },
-        { title: 'Premišljeno delo s trupom', body: 'V prostoru je šest ljudi, zato popravek dobiš po imenu. Deset dobrih ponovitev prekosi trideset naglih.', hint: 'POV: inštruktorica popravi tvoj položaj' },
+        { title: 'Namestitev na reformerju', body: 'Stopala na drog, rame ob blazine. Inštruktorica nastavi vzmeti, preden naredite karkoli drugega.', hint: 'POV: ležanje na reformerju, pogled navzgor' },
+        { title: 'Poiščite dih', body: 'Štiri štetja vdih, šest izdih. Vse nadaljnje je odvisno od tega, zato nihče ne hiti.', hint: 'POV: prsni koš se dviga, roke na trebuhu' },
+        { title: 'Obremenite vzmeti', body: 'Najprej stopala, nato dolgi razteg. Voziček se premika počasi z namenom – v počasnem je nadzor.', hint: 'POV: roke na jermenih, voziček se premika' },
+        { title: 'Premišljeno delo s trupom', body: 'V prostoru je šest ljudi, zato popravek dobite po imenu. Deset dobrih ponovitev prekosi trideset naglih.', hint: 'POV: inštruktorica popravi vaš položaj' },
         { title: 'Enkrat na teden: fizioterapija', body: 'V levem kolku nekaj ne teče prav. Ordinacija je na koncu hodnika, četrtek pa je prost.', hint: 'POV: hoja po hodniku do fizioterapije' },
       ],
     },
     {
       id: 'physio', label: 'Fizioterapija',
       steps: [
-        { title: 'Ocena stanja', body: 'Dvajset minut vprašanj in gibalnih testov. Bolečino opišeš enkrat, zapis pa lahko prebere tudi tvoj trener.', hint: 'POV: fizioterapevt testira gibljivost rame' },
-        { title: 'Ročno delo', body: 'Delo z mehkimi tkivi in mobilizacija sklepov na mizi. Mestoma neprijetno, nikoli pa presenečenje.', hint: 'POV: na terapevtski mizi, strop nad tabo' },
+        { title: 'Ocena stanja', body: 'Dvajset minut vprašanj in gibalnih testov. Bolečino opišete enkrat, zapis pa lahko prebere tudi vaš trener.', hint: 'POV: fizioterapevt testira gibljivost rame' },
+        { title: 'Ročno delo', body: 'Delo z mehkimi tkivi in mobilizacija sklepov na mizi. Mestoma neprijetno, nikoli pa presenečenje.', hint: 'POV: na terapevtski mizi, strop nad vami' },
         { title: 'Korektivna obremenitev', body: 'Isti gib, ki je bolel, sestavljen znova z manjšo obremenitvijo in boljšim vrstnim redom. Tri vaje, ne petnajst.', hint: 'POV: korektivne vaje z elastiko' },
-        { title: 'Tvoj teden, zapisan', body: 'Kaj trenirati, česa ne in kdaj se vrniti. Vse pride v isti načrt kot tvoji treningi.', hint: 'POV: branje načrta na tablici' },
-        { title: 'Nazaj v dvorano', body: 'Dovoljenje za počep z lažjo končno serijo. Krog se sklene tam, kjer se je začel, teden pametnejši.', hint: 'POV: vrnitev v dvorano' },
+        { title: 'Vaš teden, zapisan', body: 'Kaj trenirati, česa ne in kdaj se vrniti. Vse pride v isti načrt kot vaši treningi.', hint: 'POV: branje načrta na tablici' },
+        { title: 'Nazaj v dvorano', body: 'Dovoljenje za počep z lažjo končno serijo. Krog se sklene tam, kjer se je začel – teden pametnejši.', hint: 'POV: vrnitev v dvorano' },
       ],
     },
   ],

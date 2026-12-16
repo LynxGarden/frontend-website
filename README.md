@@ -1,7 +1,7 @@
-# Lynx Studio website
+# Delta Studio website
 
-Static, bilingual (EN/SL), SEO/AEO-optimised marketing site for the Lynx fitness,
-pilates & physiotherapy studio in Ljubljana. No framework, no runtime — plain HTML,
+Static, bilingual (SL/EN), SEO/AEO-optimised marketing site for Delta Studio —
+strength training, pilates & physiotherapy in Bežigrad, Ljubljana (opening March 2027). No framework, no runtime — plain HTML,
 CSS and a little vanilla JS, generated from a small Node build and served straight
 from GitHub Pages.
 
@@ -19,7 +19,8 @@ assets/            css / js / media / img (styles.css, app.js, video, placeholde
 index.html         Generated — English (site root)
 sl/index.html      Generated — Slovenian
 sitemap.xml, robots.txt, site.webmanifest, 404.html, .nojekyll   Generated / config
-docs/todo.md       Launch checklist (placeholders to replace, domain setup)
+docs/todo.md       Launch checklist (missing data, media, domain setup)
+docs/brevo-setup.md  Connecting the waitlist + contact forms to Brevo
 ```
 
 ## Build
@@ -40,15 +41,15 @@ python3 -m http.server 8765
 ## Deploy (GitHub Pages)
 
 Repo → **Settings → Pages → Deploy from a branch → `main` / root**.
-Live at `https://lynxgarden.github.io/frontend-app/`. See `docs/todo.md` for moving
+Live at `https://lynxgarden.github.io/frontend-website/`. See `docs/todo.md` for moving
 to a custom domain (which improves SEO).
 
 ## SEO / AEO features
 
 - Separate crawlable URLs per language with `hreflang` (en, sl, x-default) + canonical.
-- JSON-LD: `LocalBusiness`/`HealthClub`, `WebPage`, `FAQPage`, `BreadcrumbList`, membership `Offer`s.
+- JSON-LD: `LocalBusiness`/`HealthClub` (address + geo), `WebPage`, `FAQPage`.
 - Semantic HTML5, one `<h1>`, clean heading hierarchy, all carousel copy present in the DOM.
 - Open Graph + Twitter cards, `sitemap.xml`, `robots.txt`, web manifest, theme-color.
 
-⚠️ Business data, prices, people, testimonials and most media are **placeholders** —
-see `docs/todo.md` before launch.
+⚠️ The forms need Brevo form URLs (`docs/brevo-setup.md`), and hours, contact
+details, prices and most media are still missing — see `docs/todo.md`.
