@@ -59,7 +59,7 @@ const JOURNEY_ICONS = [
 // prefix). null = fillable image placeholder. Only fitness/step-1 ships with a
 // real clip today; see docs/todo.md to add the rest.
 const JOURNEY_VIDEOS = [
-  ['media/lynx-warmup.mp4', null, null, null, null],
+  ['media/delta-pullup.mp4', null, null, null, null],
   [null, null, null, null, null],
   [null, null, null, null, null],
 ];
