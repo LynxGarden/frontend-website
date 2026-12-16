@@ -26,8 +26,9 @@ contact section (`contact()` in `src/template.mjs`) and add them to the
 - [ ] Carousel steps 2–5 and the waitlist photo are free Unsplash stand-ins
       (`JOURNEY_IMAGES`, `waitlistImage`). Replace them with the studio's own
       photos/videos and raise `JOURNEY_UNLOCKED` as steps get real content.
-- [ ] Logo — the nav mark, favicon and OG image use a simple Δ mark. Swap in
-      the real Delta Studio logo.
+- [ ] Logo — `assets/img/logo.svg` / `logo-mark.svg` come from the Delta Studio
+      reference page, recoloured to the site's forest green. Add a 180×180 PNG
+      apple-touch-icon for iOS home screens.
 - [ ] Open Graph image — export a raster 1200×630 PNG/JPG (most social
       scrapers ignore SVG) and update `ogImage` in `src/template.mjs`.
 - [ ] Video poster — `assets/img/poster.svg` is a flat gradient; export a first

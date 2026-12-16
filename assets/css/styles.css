@@ -89,9 +89,8 @@ img, svg, video { display: block; max-width: 100%; }
   box-shadow: 0 1px 2px rgba(0, 66, 37, 0.06), 0 10px 30px -18px rgba(0, 66, 37, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 .nav__brand { display: flex; align-items: center; gap: 10px; flex: none; }
-.nav__mark { width: 26px; height: 26px; border-radius: 8px; background: var(--forest); }
-.nav__mark--sm { width: 20px; height: 20px; border-radius: 6px; }
-.nav__wordmark { font-family: var(--font-head); font-weight: 600; font-size: 19px; letter-spacing: -0.02em; color: var(--forest); }
+.nav__logo { display: block; height: 24px; width: auto; }
+.nav__logo--mark { display: none; }
 .nav__links { display: flex; align-items: center; gap: 2px; overflow: hidden; }
 .nav__links a {
   padding: 8px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
@@ -324,7 +323,8 @@ img, svg, video { display: block; max-width: 100%; }
 /* ---- Footer ------------------------------------------------------------- */
 .footer { padding: 34px 24px 46px; display: flex; justify-content: center; border-top: 1px solid rgba(0, 66, 37, 0.12); }
 .footer__inner { width: 100%; max-width: var(--maxw); display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; font-size: 13.5px; color: rgba(20, 40, 31, 0.6); }
-.footer__brand { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-family: var(--font-head); font-weight: 600; color: var(--forest); font-size: 15px; }
+.footer__brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.footer__logo { display: block; height: 20px; width: auto; }
 .footer__tag { font-family: var(--font-body); font-weight: 400; font-size: 13px; color: rgba(20, 40, 31, 0.55); }
 .footer__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .footer__links a { color: rgba(0, 66, 37, 0.75); }
@@ -344,7 +344,8 @@ img, svg, video { display: block; max-width: 100%; }
   .hero { padding: 128px 20px 56px; }
 }
 @media (max-width: 420px) {
-  .nav__wordmark { display: none; }
+  .nav__logo { display: none; }
+  .nav__logo--mark { display: block; }
 }
 
 /* ---- Motion / preferences ---------------------------------------------- */

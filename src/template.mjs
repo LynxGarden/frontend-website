@@ -80,8 +80,8 @@ function nav(t, p, langSwitch) {
   return `
   <nav class="nav" aria-label="${escAttr(site.brand)}">
     <a class="nav__brand" href="#top" aria-label="${escAttr(site.brand)}">
-      <span class="nav__mark" aria-hidden="true"></span>
-      <span class="nav__wordmark">Delta</span>
+      <img class="nav__logo" src="${p}assets/img/logo.svg" alt="${escAttr(site.brand)}" width="160" height="24">
+      <img class="nav__logo nav__logo--mark" src="${p}assets/img/logo-mark.svg" alt="${escAttr(site.brand)}" width="27" height="24">
     </a>
     <div class="nav__links">
       ${link('#fitness', t.navFitness)}
@@ -371,11 +371,11 @@ function contact(t) {
   </section>`;
 }
 
-function footer(t) {
+function footer(t, p) {
   return `
   <footer class="footer">
     <div class="footer__inner">
-      <span class="footer__brand"><span class="nav__mark nav__mark--sm" aria-hidden="true"></span><span>${esc(site.brand)}</span><span class="footer__tag">${esc(site.tagline[t.lang])}</span></span>
+      <span class="footer__brand"><img class="footer__logo" src="${p}assets/img/logo.svg" alt="${escAttr(site.brand)}" width="134" height="20"><span class="footer__tag">${esc(site.tagline[t.lang])}</span></span>
       <nav class="footer__links" aria-label="${escAttr(site.brand)}">
         <a href="#fitness">${esc(t.navFitness)}</a>
         <a href="#pilates">${esc(t.navPilates)}</a>
@@ -451,7 +451,7 @@ ${faq(t)}
 ${contact(t)}
 </div>
 </main>
-${footer(t)}
+${footer(t, p)}
 <script src="${p}assets/js/app.js" defer></script>
 </body>
 </html>
