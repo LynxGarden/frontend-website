@@ -7,9 +7,9 @@
 // Global, language-independent configuration ------------------------------
 export const site = {
   // Canonical origin + base path. The site is served from GitHub Pages under
-  // /frontend-website/. On a custom domain at the root, set basePath to "/".
-  baseUrl: 'https://lynxgarden.github.io',
-  basePath: '/frontend-website/',
+  // the custom domain deltastudio.si at the root (CNAME file in repo root).
+  baseUrl: 'https://deltastudio.si',
+  basePath: '/',
 
   brand: 'Delta Studio',
   tagline: { sl: 'vadbeni center · fizioterapija · pilates', en: 'training centre · physiotherapy · pilates' },

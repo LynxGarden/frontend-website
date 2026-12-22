@@ -41,8 +41,7 @@ python3 -m http.server 8765
 ## Deploy (GitHub Pages)
 
 Repo → **Settings → Pages → Deploy from a branch → `main` / root**.
-Live at `https://lynxgarden.github.io/frontend-website/`. See `docs/todo.md` for moving
-to a custom domain (which improves SEO).
+Live at `https://deltastudio.si/` (custom domain set by the `CNAME` file).
 
 ## SEO / AEO features
 
