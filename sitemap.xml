@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://lynxgarden.github.io/frontend-website/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lynxgarden.github.io/frontend-website/"/>
-    <xhtml:link rel="alternate" hreflang="sl" href="https://lynxgarden.github.io/frontend-website/sl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lynxgarden.github.io/frontend-website/sl/"/>
+    <loc>https://deltastudio.si/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deltastudio.si/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://deltastudio.si/sl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deltastudio.si/sl/"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://lynxgarden.github.io/frontend-website/sl/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://lynxgarden.github.io/frontend-website/"/>
-    <xhtml:link rel="alternate" hreflang="sl" href="https://lynxgarden.github.io/frontend-website/sl/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://lynxgarden.github.io/frontend-website/sl/"/>
+    <loc>https://deltastudio.si/sl/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://deltastudio.si/"/>
+    <xhtml:link rel="alternate" hreflang="sl" href="https://deltastudio.si/sl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://deltastudio.si/sl/"/>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
