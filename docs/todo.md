@@ -3,9 +3,9 @@
 Edit `src/content.mjs`, then run `node build.mjs` to regenerate the HTML.
 
 ## 1. Connect the forms
-- [ ] **Brevo** — create the two hosted forms and paste their URLs into
-      `site.brevo` (step by step in `docs/brevo-setup.md`). Until then the
-      waitlist and contact forms show "not connected yet".
+- [x] **Brevo** — waitlist and contact forms connected (`site.brevo`, see
+      `docs/brevo-setup.md`). Still to do: a Brevo automation that emails you
+      when someone is added to `Sporočila s spletne strani`.
 
 ## 2. Missing business data (left off the site on purpose)
 The reference page still has placeholders for these, so they are not shown.

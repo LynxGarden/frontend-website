@@ -34,7 +34,7 @@ export const site = {
   // forms show a "not connected yet" message. See docs/brevo-setup.md.
   brevo: {
     waitlistFormUrl: 'https://977721e9.sibforms.com/serve/MUIFACpYtEjMq51trurH3hPor41RRZZhD8MDWT6uvq4mrcFr1sgoq32TQcjc7H72_LIkHwoFXWPCAX4b-GTPIWJMn_HEF-7OZdwkqyVPeKvz2tNdWrPtefMIIzc6vob1pCEtleaFVI2Gic3GPf7MZkychoPFTTpT5MBbiW9iPF9eSsgnJ-_3HYTq72XYbM1Bnga8gWDadyPjhJ4-2w==',
-    contactFormUrl: '',
+    contactFormUrl: 'https://977721e9.sibforms.com/serve/MUIFAEZrX_poZJCNgasVQaalZ_hsUNNTy-bFxq7Ni5tw50udr28YOhG3pt8ANR2aUuOkyckWYCZp1MKwGOgcsA7SdYySvBlAPQ6bBQMD3WCJ7ffDyPTNJQik9qKqoB7llEyx0Y1oidyqTa6iRIr645ZY55_XB88ECbQkDyxAQQwfTDUBl7kd5Gm-bQKhroAL1wP9It0zNhwnYFQciA==',
   },
 };
 
